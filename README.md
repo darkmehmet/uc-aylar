@@ -1,5 +1,9 @@
 # Üç Aylar Ajandam
 
+**Uygulamayı aç:** [darkmehmet.github.io/uc-aylar](https://darkmehmet.github.io/uc-aylar/)
+
+Bağlantıyı telefonda açıp ana ekrana ekleyebilirsin (aşağıdaki “Telefona ekleme” adımlarına bak).
+
 Recep, Şaban ve Ramazan (1448 / 2026–2027) için maneviyat ajandası. Günlük hedef çetelesi, 89 boncukluk "zinciri kırma" takvimi, zikirmatik, kandil programları, dualar ve takipler (hatim, teravih, kaza, alışkanlık, kitap…) içerir.
 
 - Kayıtlar **yalnızca kullananın kendi tarayıcısında** (localStorage) tutulur; sunucuya gitmez, kimse kimsenin kaydını göremez.
@@ -15,7 +19,7 @@ Recep, Şaban ve Ramazan (1448 / 2026–2027) için maneviyat ajandası. Günlü
 1. GitHub’da yeni bir depo aç (ör. `uc-aylar`), herkese açık (Public) olsun.
 2. Bu klasördeki **her şeyi** (`index.html`, `manifest.webmanifest`, `sw.js`, `.nojekyll`, `icons/` klasörü) deponun köküne yükle.
 3. **Settings → Pages → Build and deployment → Source: Deploy from a branch**, Branch: `main`, klasör: `/ (root)` → **Save**.
-4. Birkaç dakika sonra adres hazır olur: `https://KULLANICI-ADIN.github.io/uc-aylar/`
+4. Birkaç dakika sonra adres hazır olur: https://darkmehmet.github.io/uc-aylar/
 
 Bu bağlantıyı paylaşman yeterli.
 
