@@ -28,7 +28,7 @@ Uygulamanın içinde de sağ üstteki telefon simgesinde aynı adımlar var.
 
 ## Güncelleme
 
-`index.html`’de bir değişiklik yaptığında `sw.js` içindeki `CACHE = 'ucaylar-v3'` değerini bir artır (`ucaylar-v4`). Böylece telefonlara yeni sürüm gelir. Kayıtlar silinmez.
+`index.html`’de bir değişiklik yaptığında `sw.js` içindeki `CACHE = 'ucaylar-v4'` değerini bir artır (`ucaylar-v5`). Böylece telefonlara yeni sürüm gelir. Kayıtlar silinmez.
 
 ## Yedek
 

@@ -664,7 +664,7 @@ function ring(val, max, size, color){
 function chainSVG(){
   const tk = todayKey(), kd = new Set(EVENTS.filter(e=>e.k==='kandil').map(e=>e.d)), ps = startKey();
   const groups = []; let prepN = 0;
-  if (ps) { prepN = diff(START, parse(ps)); if (prepN > 0) groups.push({ label:`Hazırlık · ${prepN} gün`, items:Array.from({length:prepN},(_,j)=>({ d:addDays(parse(ps),j), lab:'H'+(j+1), fill:'var(--green-d)' })) }); }
+  // Hazırlık günleri zincirde gösterilmez; zincir yalnızca 89 günden oluşur.
   MONTHS.forEach(M => groups.push({ label:`${M.name} · ${M.days} gün`, items:Array.from({length:M.days},(_,j)=>({ d:dateOfIdx(M.start+j), lab:String(M.start+j), fill:M.fill })) }));
   const pr = prepN ? Math.ceil(prepN/10) : 0;
   const X = c => 26 + c*38;
@@ -694,7 +694,7 @@ function chainSVG(){
   return `<svg viewBox="0 0 400 ${H}" role="img" aria-label="Zinciri kırma boncukları"><path d="${path}" fill="none" style="stroke:var(--sand2)" stroke-width="2"/>${labels}${beads}</svg>`;
 }
 function prepCount(){ const ps = startKey(); if (!ps) return null; const n = diff(START, parse(ps)); let c = 0; for (let j=0;j<n;j++) if (stat(keyOf(addDays(parse(ps), j))).chain) c++; return { n, c }; }
-function streak(){ let d = now(); if (!stat(keyOf(d)).chain) d = addDays(d, -1); let n = 0; for (let i=0;i<130;i++) { const h = hijri(d); if (!(h.idx || h.prep)) break; if (!stat(keyOf(d)).chain) break; n++; d = addDays(d, -1); } return n; }
+function streak(){ let d = now(); if (!stat(keyOf(d)).chain) d = addDays(d, -1); let n = 0; for (let i=0;i<130;i++) { const h = hijri(d); if (!h.idx) break; if (!stat(keyOf(d)).chain) break; n++; d = addDays(d, -1); } return n; }
 function snakeSVG(filled){
   let s = '', pts = [];
   for (let i=1;i<=70;i++){ const row=Math.floor((i-1)/10), c0=(i-1)%10, col=row%2?9-c0:c0; pts.push([20+col*40, 20+row*36]); }
@@ -729,7 +729,7 @@ function vPre(vd, h){
   let out = heroWrap('', `<div class="hi">${greet()}</div><div class="mon">Üç aylara</div><div class="day">${h.until} gün kaldı</div><div class="greg">${fmtL(vd)}</div>
     <div class="theme"><span class="chip gold">Regaip Kandili ile başlıyor</span></div>`, windowArt(Math.max(25.5, 29.3 - h.until*0.35), h.until<=1));
   out += installCard() + kandilSoon(tk);
-  out += `<div class="card cta" style="margin-top:14px"><h3>Beklemeden başlamak ister misin?</h3><p class="small muted" style="margin:6px 0 12px">Hazırlık günleriyle bugünden hedeflerini ve tesbihatını işaretlemeye başla. Bu günler zincirde “Hazırlık” boncukları olarak görünür.</p>
+  out += `<div class="card cta" style="margin-top:14px"><h3>Beklemeden başlamak ister misin?</h3><p class="small muted" style="margin:6px 0 12px">Hazırlık günleriyle bugünden hedeflerini ve tesbihatını işaretlemeye başla. Zinciri kırma takvimi yine 1 Recep’te başlar.</p>
     <button class="btn" data-act="startnow">Bugünden başla</button></div>`;
   out += `<div class="sec-t"><h2>Yolculuğa hazırlık</h2></div><div class="card stack">
     ${prepRow('1','Bu ajanda sana eşlik etsin','Nasıl kullanacağını kısaca oku.','open','intro')}
@@ -790,8 +790,8 @@ function vDay(vk, vd, h){
   ${dd.mz?'<p class="note">Bugün zikir, dua, istiğfar ve iyilikle devam. Bu da kıymetli bir gün.</p>':''}`:''}
   ${prep ? '' : teravihRow(vk, h)}
   <div class="bead-done ${st.chain?'ok':''}" style="${st.chain?`background:${fill}`:''}"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="13" style="fill:var(--paper);stroke:${fill}" stroke-width="2"/>${st.chain?`<circle cx="17" cy="17" r="8" style="fill:${fill}"/>`:''}</svg>
-    <div class="grow small"><b>${st.chain ? (prep ? `${h.pday}. hazırlık boncuğu boyandı` : `${h.idx}. boncuk boyandı`) : 'Zinciri kırma'}</b><br>${st.chain ? 'Zincire bir halka daha eklendi.' : 'Hedeflerin tamamlanınca boncuk kendiliğinden boyanır.'}</div>
-    <button class="btn small ${st.chain?'soft':''}" data-act="chain" data-a="${vk}">${st.chain?'Geri al':'Boya'}</button></div>
+    <div class="grow small"><b>${st.chain ? (prep ? `Hazırlık ${h.pday}. gün tamam` : `${h.idx}. boncuk boyandı`) : (prep ? 'Hazırlık günü' : 'Zinciri kırma')}</b><br>${st.chain ? (prep ? 'Güzel bir hazırlık; Recep’e böyle devam.' : 'Zincire bir halka daha eklendi.') : (prep ? 'Hedeflerin tamamlanınca gün tamamlanmış sayılır.' : 'Hedeflerin tamamlanınca boncuk kendiliğinden boyanır.')}</div>
+    <button class="btn small ${st.chain?'soft':''}" data-act="chain" data-a="${vk}">${st.chain?'Geri al':(prep?'Tamamla':'Boya')}</button></div>
   <p class="src" style="margin:10px 2px 0">Boş kalan kutular o günkü hâlini anlatır; yargılamaz. Ertesi gün kaldığın yerden devam et.</p></div>`;
   // Kısayollar
   const w = weekOfKey(vk), wd = w ? getP(['weeks', String(w.n)], {}) : {};
@@ -826,7 +826,7 @@ function vYolculuk(){
   const tk = todayKey(), cc = chainCount();
   let out = `<section class="card chain"><div class="row" style="justify-content:space-between"><div><h1 style="font-size:30px">Zinciri kırma</h1><p class="muted small" style="margin:4px 0 0">10 Aralık 2026 – 8 Mart 2027 · her boncuk bir gün</p></div><span class="chip">${cc} / 89</span></div>
   <div style="margin-top:12px">${chainSVG()}</div>
-  <div class="legend"><span><i style="background:var(--green)"></i>Recep</span><span><i style="background:var(--rosei)"></i>Şaban</span><span><i style="background:var(--gold)"></i>Ramazan</span>${(()=>{ const pc=prepCount(); return pc&&pc.n>0?`<span><i style="background:var(--green-d)"></i>Hazırlık ${pc.c}/${pc.n}</span>`:''; })()}<span><i style="border:2px solid var(--gold);background:transparent"></i>Bugün</span><span>★ Mübarek gece</span></div>
+  <div class="legend"><span><i style="background:var(--green)"></i>Recep</span><span><i style="background:var(--rosei)"></i>Şaban</span><span><i style="background:var(--gold)"></i>Ramazan</span><span><i style="border:2px solid var(--gold);background:transparent"></i>Bugün</span><span>★ Mübarek gece</span></div>
   <p class="src" style="margin:8px 0 0">Bir boncuğa dokunarak o günün hedeflerini açabilirsin.</p></section>`;
   out += `<div class="sec-t"><h2>Aylar</h2></div><div class="months">${MONTHS.map((M,i)=>{ let n=0; for(let j=0;j<M.days;j++) if(stat(keyOf(dateOfIdx(M.start+j))).chain) n++; return `<button class="mcard tint-${M.tint}" data-act="open" data-a="month" data-b="${i}"><span class="t">${M.from} – ${M.to}</span><h3>${M.name}</h3><span class="t">Ayın teması: ${M.theme}</span><div class="prog"><i style="width:${Math.round(n/M.days*100)}%;background:${M.fill}"></i></div><span class="t">${n}/${M.days} gün</span></button>`; }).join('')}</div>`;
   out += `<div class="sec-t"><h2>Haftalar</h2></div><div class="card" style="padding:6px 14px">${WEEKS.map(w=>{ const ds=weekDays(w), M=MONTHS[w.m], cur = tk>=w.s && tk<=w.e; return `<button class="wk" data-act="open" data-a="week" data-b="${w.n}"><span class="n" style="background:${cur?M.fill:'var(--'+M.tint+')'};color:${cur?'var(--paper)':'inherit'}">${w.n}</span><span class="grow"><b>${M.name} · ${fmt(parse(w.s))} – ${fmt(parse(w.e))}</b><span class="dots">${ds.map(d=>`<i class="${stat(keyOf(d)).chain?'f':''}"></i>`).join('')}</span></span><span class="muted" aria-hidden="true">›</span></button>`; }).join('')}</div>`;
@@ -1055,7 +1055,7 @@ const SHEETS = {
   list(arg){ const L = LISTS[arg] || LISTS.sukur; return { t:L.t, body:`<div class="sh-head tint-${arg==='sonra'?'sand':'rose'}"><h1>${L.t}</h1><p>${L.p}</p></div>${listBlock(arg, arg==='sukur'?'Bugün fark ettiğim nimet…':arg==='sonra'?'Ramazan’dan sonra da sürdüreceğim…':'Yaz…')}${arg==='sonra'?`<p class="quote" style="font-size:17px">Bu aylarda kazandığın küçük bir alışkanlığı seç ve ona hayatında yer açmaya devam et.</p>`:''}` }; },
   intro(){ return { t:'Bu ajanda sana eşlik etsin', body:`<div class="sh-head tint-sage"><h1>Bu ajanda sana eşlik etsin</h1><p>Recep, Şaban ve Ramazan · 10 Aralık 2026 – 8 Mart 2027</p></div>
     <div class="card"><p style="margin:0">İş, ev, aile… Günün içinde kendine ayırabildiğin dakikalar az olabilir. Bu ajanda o az dakikaları görünür kılmak için var: küçük bir zikir, bir sayfa meal, bir iyilik. Ramazan’a üç ay boyunca adım adım yürürken yanında olsun.</p></div>
-    <div class="sec-t"><h2>Nasıl kullanabilirsin?</h2></div><div class="card">${['Sana uyan hedefleri seç; hepsini yapmak zorunda değilsin.','Bir günü kaçırırsan ertesi gün kaldığın yerden devam et. Geçmiş günlere dönüp işaretleyebilirsin.','Boş kalan kutular hayatının o günkü hâlini anlatır, yargılamaz.','Hedeflerini tamamladığın gün, 89 boncukluk zincirde o günün boncuğu boyanır.',...(isW()?['Özel günlerinde “Mazeret günüm” düğmesiyle namaz, oruç ve Kur’an hedeflerini gizleyebilirsin; zikir ve duayla zincir devam eder.']:[]),'Kandil gecelerinde sana uygun programı seç; sayılı maddeleri dokunarak sayabilirsin.','Günlük tesbihatında Estağfirullah, Lâ ilâhe illallâh, salavat, Allah ve İhlâs için günlük ve toplam hedeflerin var; zikirmatikte sayabilir, kendi tesbihini de ekleyebilirsin.','İstersen 1 Recep’i beklemeden hazırlık günleriyle başlayabilirsin; bu günler zincirde “H” boncukları olarak görünür.'].map(x=>`<div class="list-item"><span style="color:var(--gold)">✦</span><p>${x}</p></div>`).join('')}</div>
+    <div class="sec-t"><h2>Nasıl kullanabilirsin?</h2></div><div class="card">${['Sana uyan hedefleri seç; hepsini yapmak zorunda değilsin.','Bir günü kaçırırsan ertesi gün kaldığın yerden devam et. Geçmiş günlere dönüp işaretleyebilirsin.','Boş kalan kutular hayatının o günkü hâlini anlatır, yargılamaz.','Hedeflerini tamamladığın gün, 89 boncukluk zincirde o günün boncuğu boyanır.',...(isW()?['Özel günlerinde “Mazeret günüm” düğmesiyle namaz, oruç ve Kur’an hedeflerini gizleyebilirsin; zikir ve duayla zincir devam eder.']:[]),'Kandil gecelerinde sana uygun programı seç; sayılı maddeleri dokunarak sayabilirsin.','Günlük tesbihatında Estağfirullah, Lâ ilâhe illallâh, salavat, Allah ve İhlâs için günlük ve toplam hedeflerin var; zikirmatikte sayabilir, kendi tesbihini de ekleyebilirsin.','İstersen 1 Recep’i beklemeden hazırlık günleriyle başlayabilirsin; zinciri kırma takvimi yine 1 Recep’te başlar.'].map(x=>`<div class="list-item"><span style="color:var(--gold)">✦</span><p>${x}</p></div>`).join('')}</div>
     <p class="quote">“Az da olsa devamlı olan amel…” Bu yolda samimiyetle yeniden başlayabilmek de kıymetli.<br><span class="src" style="font-style:normal">Buhârî, 6464</span></p>
     <p class="src">Bu uygulama, “Bir Anneyim · Maneviyat Ajandası (Üç Aylar 1448)” PDF’indeki plandan uyarlanmıştır. Tarihler Diyanet’in 2026–2027 dinî günler takvimine göredir.</p>` }; },
   install(){ const P = platform();
