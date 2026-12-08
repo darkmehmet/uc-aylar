@@ -1,0 +1,25 @@
+{
+  "name": "Üç Aylar Ajandam",
+  "short_name": "Üç Aylar",
+  "description": "Recep, Şaban ve Ramazan için maneviyat ajandası: günlük hedefler, zikirmatik, kandil programları, dualar ve takipler.",
+  "lang": "tr",
+  "dir": "ltr",
+  "id": "./",
+  "start_url": "./#bugun",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f6f1e7",
+  "theme_color": "#f6f1e7",
+  "categories": ["lifestyle", "productivity"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Zikirmatik", "short_name": "Zikir", "url": "./#zikir", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Dualar", "url": "./#dualar", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Yolculuk", "url": "./#yolculuk", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
