@@ -421,7 +421,7 @@ const DUAS = {
     parts:[{ ar:['رَبِّ اغْفِرْ وَارْحَمْ وَأَنْتَ خَيْرُ الرَّاحِمِينَ'], ok:'Rabbiğfir verham ve ente hayru’r-râhimîn.', tr:'Rabbim, bağışla ve merhamet et. Sen merhamet edenlerin en hayırlısısın.' }],
     note:'Şaban’a özgü sahih bir dua tavsiyesi sabit değildir; Ramazan’a hazırlanırken bu Kur’an duasıyla merhamet istenebilir.', s:'Mü’minûn 23/118' },
   'kadir':{ title:'Kadir Gecesi duası', cat:'Ramazan',
-    parts:[{ ar:['اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي'], ok:'Allâhümme inneke afüvvün, tühibbü’l-afve fa‘fu annî.', tr:'Allah’ım, Sen affedicisin, affetmeyi seversin. Beni de affet.', counter:true }],
+    parts:[{ ar:['اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي'], ok:'Allâhümme inneke afüvvün, tühibbü’l-afve fa‘fu annî.', tr:'Allah’ım, Sen affedicisin, affetmeyi seversin. Beni de affet.' }],
     note:'Hz. Âişe, Kadir Gecesi’ne denk gelirse ne söyleyeceğini sorduğunda Peygamberimiz ona bu duayı öğretti.', s:'İbn Mâce, 3850 · Tirmizî, 3513' },
   'rabbena-atina':{ title:'Dünyada ve âhirette iyilik istemek', cat:'Ramazan',
     parts:[{ ar:['رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ'], ok:'Rabbenâ âtinâ fi’d-dünyâ haseneten ve fi’l-âhireti haseneten ve kınâ azâbe’n-nâr.', tr:'Rabbimiz, bize dünyada da âhirette de iyilik ver ve bizi ateşin azabından koru.' }],
@@ -458,7 +458,6 @@ const BIG = [
   { id:'salavat', name:'Salavat', ar:'اللَّهُمَّ صَلِّ عَلَى سَيِّدِنَا مُحَمَّدٍ', ok:'Allâhümme salli alâ seyyidinâ Muhammed', tr:'Allah’ım, efendimiz Muhammed’e salât eyle.', daily:100, goal:70000 },
   { id:'allah', name:'Allah', ar:'اللَّه', ok:'Allah', tr:'Lafza-i celâl zikri: Allah’ın adını anmak.', daily:1000, goal:100000 },
   { id:'ihlas', name:'İhlâs sûresi', ar:'قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ', ok:'Kul hüvallâhü ehad. Allâhü’s-samed. Lem yelid ve lem yûled. Ve lem yekün lehû küfüven ehad.', tr:'De ki: O Allah birdir. Allah her şeyden müstağnidir, her şey O’na muhtaçtır. O doğurmamış ve doğmamıştır. Hiçbir şey O’na denk değildir.', daily:100, goal:70000 },
-  { id:'kadirdua', name:'Kadir duası', ar:'اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي', ok:'Allâhümme inneke afüvvün, tühibbü’l-afve fa‘fu annî.', tr:'Allah’ım, Sen affedicisin, affetmeyi seversin. Beni de affet.', daily:0, goal:0 },
   { id:'serbest', name:'Serbest sayaç', ar:'', ok:'Kendi zikrin', tr:'Dilediğin zikri say; istediğinde sıfırla.', daily:0, goal:0, free:1 }
 ];
 // Renk temaları (açık / koyu)
@@ -936,7 +935,7 @@ function zAdd(n, fromTap){
 function duaCard(id){
   const D = DUAS[id];
   return `<article class="card dua"><h3>${esc(D.title)}</h3>${D.sub?`<p class="small muted" style="margin:2px 0 0">${esc(D.sub)}</p>`:''}
-  ${D.parts.map(p=>`<div style="margin-top:12px"><div class="ar">${p.ar.map(l=>`<p>${l}</p>`).join('')}</div>${p.n?`<span class="chip gold cnt">${p.n}</span>`:''}<p class="ok">${esc(p.ok)}</p><p class="tr">${esc(p.tr)}</p>${p.counter?`<button class="btn small soft" style="margin-top:10px" data-act="zgo" data-a="${id==='kadir'?'kadirdua':'istigfar'}">Sayaçla oku</button>`:''}</div>`).join('')}
+  ${D.parts.map(p=>`<div style="margin-top:12px"><div class="ar">${p.ar.map(l=>`<p>${l}</p>`).join('')}</div>${p.n?`<span class="chip gold cnt">${p.n}</span>`:''}<p class="ok">${esc(p.ok)}</p><p class="tr">${esc(p.tr)}</p>${p.counter?`<button class="btn small soft" style="margin-top:10px" data-act="zgo" data-a="istigfar">Sayaçla oku</button>`:''}</div>`).join('')}
   ${D.note?`<p class="note">${esc(D.note)}</p>`:''}${D.s?`<p class="src" style="margin:8px 0 0">${esc(D.s)}</p>`:''}</article>`;
 }
 function vDualar(){
