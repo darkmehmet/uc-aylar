@@ -107,6 +107,7 @@ textarea:focus,input:focus{outline:2px solid var(--sage2);border-color:var(--gre
 .hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:6px;background:linear-gradient(160deg,var(--paper) 0%,var(--sage) 100%);border:1px solid var(--line);border-radius:28px;padding:20px 14px 16px 20px;overflow:hidden;position:relative}
 .hero.m1{background:linear-gradient(160deg,var(--paper) 0%,var(--rose) 100%)}
 .hero.m2{background:linear-gradient(160deg,var(--paper) 0%,var(--sand) 100%)}
+.hero.mP{background:linear-gradient(160deg,var(--paper) 0%,var(--sand2) 120%)}
 .hero .hi{font-size:15px;color:var(--muted);font-weight:600}
 .hero .mon{font-family:var(--serif);font-size:clamp(34px,9vw,48px);font-weight:600;line-height:1.05;margin-top:6px}
 .hero .day{font-family:var(--serif);font-size:20px;margin-top:2px}
@@ -265,6 +266,29 @@ details.more summary::-webkit-details-marker{display:none}
 .steps li::before{content:counter(s);flex:none;width:30px;height:30px;border-radius:50%;background:var(--sage);color:var(--green-d);display:grid;place-items:center;font-weight:800}
 .steps svg{width:20px;height:20px;vertical-align:-4px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .confirm{display:none;margin-top:10px}
+.tesbih{padding:10px 16px}
+.tz{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;width:100%;text-align:left;padding:10px 0;border-bottom:1px dashed var(--line);align-items:center}
+.tz:last-child{border-bottom:0}.tz[disabled]{cursor:default}
+.tz-n b{display:block;font-size:16px}.tz-n span{font-size:13px;color:var(--muted)}
+.tz-v{font-weight:800;font-size:15px;display:flex;align-items:center;gap:4px;white-space:nowrap}
+.tz-v svg{width:16px;height:16px;stroke:var(--green);stroke-width:3;fill:none}
+.tz-p{grid-column:1/-1;height:6px;margin-top:4px}
+.tz.on .tz-n b{color:var(--green-d)}
+.ztot{max-width:320px;margin:14px auto 0;text-align:left}
+.modes .madd{border-style:dashed;color:var(--green)}
+.cta h3{font-size:20px}
+.pals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media(max-width:380px){.pals{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pal{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 6px;border-radius:16px;border:1.6px solid var(--line);background:var(--paper)}
+.pal b{font-size:13px;text-align:center;line-height:1.2}
+.pal.on{border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green);background:var(--sage)}
+.sw3{display:flex;gap:4px;padding:6px 8px;border-radius:999px;border:1px solid rgba(0,0,0,.06)}
+.sw3 i{width:16px;height:16px;border-radius:50%;display:block}
+.zrow{padding:8px 0;border-bottom:1px dashed var(--line)}.zrow:last-of-type{border-bottom:0}
+.zrow.off .gt{color:var(--muted)}
+.znum{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 4px 38px}
+.znum label span{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:4px}
+.znum input{padding:9px 11px}
 .onb .top,.onb .tabs{display:none}
 .ob{max-width:560px;margin:0 auto;padding:max(10px,env(safe-area-inset-top)) 2px 30px}
 .ob h1{font-size:clamp(30px,8vw,40px);margin-top:14px}
@@ -428,13 +452,34 @@ const WEEK_REFL = [['iyi','Bu hafta bana iyi gelen bir an','sage'],['not','Almak
 const MONTH_GOALS = [['ibadet','İbadet hedefim'],['kuran','Kur’an ve sûre hedefim'],['zikir','Zikir hedefim'],['ahlak','Ahlak hedefim'],['aile','Ailemle yapacağım uygulama'],['sadaka','Sadaka ve iyilik niyetim']];
 const MONTH_REVIEW = [['iyi','Bu ay bana en iyi gelen…'],['surdur','Sürdürmek istediğim alışkanlık…'],['ogren','Zorlandığım yerde öğrendiğim…'],['nimet','Fark ettiğim nimet…'],['niyet','Yeni aya taşıdığım niyet…']];
 const BIG = [
-  { id:'tevhid', name:'Lâ ilâhe illallâh', ar:'لَا إِلَهَ إِلَّا اللَّهُ', ok:'Lâ ilâhe illallâh', tr:'Allah’tan başka ilâh yoktur.', goal:70000 },
-  { id:'salavat', name:'Salavat', ar:'اللَّهُمَّ صَلِّ عَلَى سَيِّدِنَا مُحَمَّدٍ', ok:'Allâhümme salli alâ seyyidinâ Muhammed', tr:'Allah’ım, efendimiz Muhammed’e salât eyle.', goal:70000 },
-  { id:'ihlas', name:'İhlâs sûresi', ar:'قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ', ok:'Kul hüvallâhü ehad. Allâhü’s-samed. Lem yelid ve lem yûled. Ve lem yekün lehû küfüven ehad.', tr:'De ki: O Allah birdir. Allah her şeyden müstağnidir, her şey O’na muhtaçtır. O doğurmamış ve doğmamıştır. Hiçbir şey O’na denk değildir.', goal:70000 },
-  { id:'istigfar', name:'İstiğfar', ar:'أَسْتَغْفِرُ اللَّهَ', ok:'Estağfirullah', tr:'Allah’tan bağışlanma dilerim.', goal:0 },
-  { id:'kadirdua', name:'Kadir duası', ar:'اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي', ok:'Allâhümme inneke afüvvün, tühibbü’l-afve fa‘fu annî.', tr:'Allah’ım, Sen affedicisin, affetmeyi seversin. Beni de affet.', goal:0 },
-  { id:'serbest', name:'Serbest sayaç', ar:'', ok:'Kendi zikrin', tr:'Dilediğin zikri say; istediğinde sıfırla.', goal:0, free:1 }
+  { id:'istigfar', name:'Estağfirullah', ar:'أَسْتَغْفِرُ اللَّهَ', ok:'Estağfirullah', tr:'Allah’tan bağışlanma dilerim.', daily:100, goal:10000 },
+  { id:'tevhid', name:'Lâ ilâhe illallâh', ar:'لَا إِلَهَ إِلَّا اللَّهُ', ok:'Lâ ilâhe illallâh', tr:'Allah’tan başka ilâh yoktur.', daily:100, goal:70000 },
+  { id:'salavat', name:'Salavat', ar:'اللَّهُمَّ صَلِّ عَلَى سَيِّدِنَا مُحَمَّدٍ', ok:'Allâhümme salli alâ seyyidinâ Muhammed', tr:'Allah’ım, efendimiz Muhammed’e salât eyle.', daily:100, goal:70000 },
+  { id:'allah', name:'Allah', ar:'اللَّه', ok:'Allah', tr:'Lafza-i celâl zikri: Allah’ın adını anmak.', daily:1000, goal:100000 },
+  { id:'ihlas', name:'İhlâs sûresi', ar:'قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ', ok:'Kul hüvallâhü ehad. Allâhü’s-samed. Lem yelid ve lem yûled. Ve lem yekün lehû küfüven ehad.', tr:'De ki: O Allah birdir. Allah her şeyden müstağnidir, her şey O’na muhtaçtır. O doğurmamış ve doğmamıştır. Hiçbir şey O’na denk değildir.', daily:100, goal:70000 },
+  { id:'kadirdua', name:'Kadir duası', ar:'اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي', ok:'Allâhümme inneke afüvvün, tühibbü’l-afve fa‘fu annî.', tr:'Allah’ım, Sen affedicisin, affetmeyi seversin. Beni de affet.', daily:0, goal:0 },
+  { id:'serbest', name:'Serbest sayaç', ar:'', ok:'Kendi zikrin', tr:'Dilediğin zikri say; istediğinde sıfırla.', daily:0, goal:0, free:1 }
 ];
+// Renk temaları (açık / koyu)
+const PALS = [
+  { id:'adacayi', name:'Adaçayı', L:{bg:'#f6f1e7',green:'#587a63',rosei:'#a9645a',gold:'#a87d34'} },
+  { id:'gul', name:'Gül kurusu',
+    L:{bg:'#f8f0ee',paper:'#fffbfa',paper2:'#fcf5f3',sage:'#f5e2e6',sage2:'#e8c2cc',green:'#9b5468','green-d':'#7a3a4e',rose:'#ede5f2',rose2:'#d6c6e3',rosei:'#7d5a99',sand:'#f4e9d8',sand2:'#e4d2b2',gold:'#a87b3c',ink:'#3a2c30',muted:'#7a6a6e',line:'#ecdcd8',sky1:'#5e3344',sky2:'#a8778a',sky3:'#f2d5c8'},
+    D:{bg:'#1c1517',paper:'#261d20',paper2:'#2c2226',sage:'#3a252c',sage2:'#4d3039',green:'#e2a3b5','green-d':'#f0c6d2',rose:'#2f2838',rose2:'#43384f',rosei:'#c3a6dc',sand:'#2f281f',sand2:'#463b2b',gold:'#dcb46e',ink:'#efe6e8',muted:'#b1a3a7',line:'#3d2f33',sky1:'#1a0f14',sky2:'#4b2c38',sky3:'#6a4842'} },
+  { id:'lavanta', name:'Lavanta',
+    L:{bg:'#f5f3fa',paper:'#fdfcff',paper2:'#f8f6fc',sage:'#ebe6f7',sage2:'#d2c8ef',green:'#6a58a6','green-d':'#4b3b86',rose:'#f6e4eb',rose2:'#e9c3d2',rosei:'#a65676',sand:'#f1ead9',sand2:'#e1d3b4',gold:'#a6833c',ink:'#2e2a3d',muted:'#6d6880',line:'#e3dfee',sky1:'#352d5e',sky2:'#7f72b5',sky3:'#efd8e2'},
+    D:{bg:'#16141f',paper:'#201d2c',paper2:'#252233',sage:'#2a2540',sage2:'#3a3358',green:'#b7a8ec','green-d':'#d5cbf7',rose:'#33232b',rose2:'#4c3240',rosei:'#e5a4bf',sand:'#2c2820',sand2:'#423a2c',gold:'#d9b872',ink:'#ece9f5',muted:'#a9a5bb',line:'#33304a',sky1:'#0f0d1a',sky2:'#3b3266',sky3:'#5d4256'} },
+  { id:'gece', name:'Gece mavisi',
+    L:{bg:'#eef2f6',paper:'#fbfcfe',paper2:'#f4f7fa',sage:'#e0e8f1',sage2:'#c1d2e4',green:'#2d5d8c','green-d':'#1d4269',rose:'#dff0ee',rose2:'#b7dcd7',rosei:'#2b7c74',sand:'#f0e8d6',sand2:'#dccba6',gold:'#a47a2c',ink:'#1e2a36',muted:'#5d6a77',line:'#d8e0e9',sky1:'#142a42',sky2:'#3f6488',sky3:'#d8cbb0'},
+    D:{bg:'#0f151c',paper:'#17202a',paper2:'#1c2631',sage:'#1e2b3a',sage2:'#2a3c50',green:'#8fb8e3','green-d':'#bcd6f2',rose:'#18302e',rose2:'#24453f',rosei:'#7fcfc4',sand:'#2a261d',sand2:'#3f382a',gold:'#e0bb6c',ink:'#e6ecf2',muted:'#9eabb8',line:'#263443',sky1:'#070d14',sky2:'#1f3a57',sky3:'#4a4536'} },
+  { id:'zeytin', name:'Zeytin & toprak',
+    L:{bg:'#f3f1e7',paper:'#fdfcf6',paper2:'#f8f6ee',sage:'#e5e8d4',sage2:'#cdd2a9',green:'#586a2b','green-d':'#3e4c1b',rose:'#f2e2d4',rose2:'#e3c0a3',rosei:'#9b5530',sand:'#ede2c9',sand2:'#dac9a0',gold:'#977326',ink:'#2c2f22',muted:'#6c6f5e',line:'#e2ddca',sky1:'#2f3620',sky2:'#77804b',sky3:'#e6cfa9'},
+    D:{bg:'#15160f',paper:'#1f2117',paper2:'#24271b',sage:'#2a2f1d',sage2:'#3a4128',green:'#b6c77f','green-d':'#d3e0a6',rose:'#33241b',rose2:'#4b3426',rosei:'#e3a17a',sand:'#2d281c',sand2:'#433b29',gold:'#d9b663',ink:'#eceadc',muted:'#aaa996',line:'#33372a',sky1:'#0b0c07',sky2:'#3a4222',sky3:'#5c4a33'} },
+  { id:'zumrut', name:'Zümrüt & altın',
+    L:{bg:'#f1f5f1',paper:'#fcfdfb',paper2:'#f5f8f4',sage:'#dbebe3',sage2:'#b5d6c6',green:'#1d6a53','green-d':'#124a39',rose:'#f3e5d6',rose2:'#e5c6a6',rosei:'#a15d34',sand:'#f0e5c8',sand2:'#dfcb98',gold:'#a5802a',ink:'#1d2b25',muted:'#5f6f68',line:'#d9e4dd',sky1:'#0d362a',sky2:'#2c7760',sky3:'#e9d3a2'},
+    D:{bg:'#0d1512',paper:'#15201b',paper2:'#1a2620',sage:'#18302a',sage2:'#214238',green:'#7fd0b3','green-d':'#b2e8d4',rose:'#32261b',rose2:'#4a3727',rosei:'#e8a77a',sand:'#2c281c',sand2:'#433b27',gold:'#e3c06c',ink:'#e4eee9',muted:'#9fb0a8',line:'#22332c',sky1:'#05100c',sky2:'#164536',sky3:'#5a4b2f'} }
+];
+
 
 const CUMA_E = 'Cuma namazına erken git, hutbeyi dikkatle dinle';
 
@@ -457,9 +502,15 @@ const nf = n => Number(n||0).toLocaleString('tr-TR');
 const CHECK = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 const uid = () => Math.random().toString(36).slice(2, 9);
 
+const START_KEY = '2026-12-10';
+function startKey(){ const s = S.settings.start; return (typeof s === 'string' && s < START_KEY && s >= '2026-11-10') ? s : null; }
 function hijri(d){
   const idx = diff(d, START) + 1;
-  if (idx < 1) return { pre:true, until:1-idx };
+  if (idx < 1) {
+    const ps = startKey(), k = keyOf(d);
+    if (ps && k >= ps) return { pre:true, prep:true, until:1-idx, pday: diff(d, parse(ps)) + 1, plen: diff(START, parse(ps)) };
+    return { pre:true, until:1-idx };
+  }
   if (idx > TOTAL) return { post:true, after:idx-TOTAL };
   const m = idx <= 30 ? 0 : idx <= 60 ? 1 : 2;
   const day = idx - MONTHS[m].start + 1;
@@ -538,7 +589,18 @@ const challengeT = i => i===9 && !hasKids() ? 'Birine bir dua öğret' : CHALLEN
 const cumaItems = () => [ ...(isW() ? [] : [['e', CUMA_E]]), ...CUMA.map((t,i)=>[String(i), i===8 && !hasKids() ? 'Ailene ya da bir dostuna bir kıssa anlat' : t]) ];
 const yatmadanT = i => i===7 && !hasKids() ? 'Sevdiklerin için kısa bir dua et' : YATMADAN[i];
 const kitapTitle = () => hasKids() ? (isW() ? 'Annenin kitaplığı' : 'Babanın kitaplığı') : 'Kitaplığım';
-function applyTheme(){ const t = S.settings.theme, r = document.documentElement; if (t==='light'||t==='dark') { r.setAttribute('data-theme', t); UI.themeSet = 1; } else if (UI.themeSet) { r.removeAttribute('data-theme'); UI.themeSet = 0; } }
+(function injectPalettes(){
+  const keys = ['bg','paper','paper2','sage','sage2','green','green-d','rose','rose2','rosei','sand','sand2','gold','ink','muted','line','sky1','sky2','sky3'];
+  let css = '';
+  for (const p of PALS) { if (!p.D) continue; css += `:root[data-pal=${p.id}]{` + keys.map(k => `--${k}:light-dark(${p.L[k]},${p.D[k]})`).join(';') + '}\n'; }
+  const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+})();
+function applyTheme(){
+  const t = S.settings.theme, r = document.documentElement, pal = S.settings.pal;
+  if (t==='light'||t==='dark') { r.setAttribute('data-theme', t); UI.themeSet = 1; } else if (UI.themeSet) { r.removeAttribute('data-theme'); UI.themeSet = 0; }
+  if (pal && pal !== 'adacayi' && PALS.some(p => p.id === pal)) r.setAttribute('data-pal', pal); else r.removeAttribute('data-pal');
+  try { const bg = getComputedStyle(document.body).backgroundColor; document.querySelectorAll('meta[name="theme-color"]').forEach(m => m.setAttribute('content', bg)); } catch(e) {}
+}
 
 // ---------- HEDEFLER ----------
 function goalsFor(d, dd){
@@ -600,26 +662,39 @@ function ring(val, max, size, color){
   return `<svg viewBox="0 0 100 100" width="${size}" height="${size}"><circle cx="50" cy="50" r="${r}" fill="none" style="stroke:var(--sage)" stroke-width="7"/><circle cx="50" cy="50" r="${r}" fill="none" style="stroke:${color||'var(--green)'}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${(c*(1-p)).toFixed(1)}"/></svg>`;
 }
 function chainSVG(){
-  const tk = todayKey(), kd = new Set(EVENTS.filter(e=>e.k==='kandil').map(e=>e.d));
-  const X = c => 26 + c*38, rowY = (row) => 40 + row*42 + Math.floor(row/3)*26;
-  let pts = [], beads = '', labels = '';
-  for (let i=1;i<=TOTAL;i++){
-    const row = Math.floor((i-1)/10), col0 = (i-1)%10, col = row%2 ? 9-col0 : col0;
-    const x = X(col), y = rowY(row); pts.push([x,y,row]);
-    const d = dateOfIdx(i), k = keyOf(d), st = stat(k), m = hijri(d).m, M = MONTHS[m];
-    const fut = k > tk, isT = k === tk;
-    const fill = st.chain ? M.fill : 'var(--paper)', strk = st.chain ? M.fill : st.partial ? M.fill : 'var(--sage2)';
-    beads += `<g class="b" data-act="goday" data-a="${k}" role="button" aria-label="${i}. gün, ${fmt(d)}${st.chain?', tamamlandı':''}">
+  const tk = todayKey(), kd = new Set(EVENTS.filter(e=>e.k==='kandil').map(e=>e.d)), ps = startKey();
+  const groups = []; let prepN = 0;
+  if (ps) { prepN = diff(START, parse(ps)); if (prepN > 0) groups.push({ label:`Hazırlık · ${prepN} gün`, items:Array.from({length:prepN},(_,j)=>({ d:addDays(parse(ps),j), lab:'H'+(j+1), fill:'var(--green-d)' })) }); }
+  MONTHS.forEach(M => groups.push({ label:`${M.name} · ${M.days} gün`, items:Array.from({length:M.days},(_,j)=>({ d:dateOfIdx(M.start+j), lab:String(M.start+j), fill:M.fill })) }));
+  const pr = prepN ? Math.ceil(prepN/10) : 0;
+  const X = c => 26 + c*38;
+  const slots = []; let row = 0; const gInfo = [];
+  const dirLtr = (R, gi) => prepN && gi === 0 ? R % 2 === 0 : (R - pr) % 2 === 0;
+  groups.forEach((g, gi) => {
+    gInfo.push({ row, gi, ltr: dirLtr(row, gi) });
+    g.items.forEach((it, j) => { const R = row + Math.floor(j/10), c0 = j % 10; slots.push({ R, gi, col: dirLtr(R, gi) ? c0 : 9-c0, it }); });
+    row += Math.ceil(g.items.length / 10);
+  });
+  const Y = (R, gi) => 40 + R*42 + gi*26;
+  let beads = '', labels = '', path = '';
+  slots.forEach((s, j) => {
+    const x = X(s.col), y = Y(s.R, s.gi); s.x = x; s.y = y;
+    if (j === 0) path += `M${x} ${y}`;
+    else { const p = slots[j-1]; if (p.R !== s.R) { if (p.col === s.col && (p.col === 0 || p.col === 9)) { const ex = p.col === 9 ? X(9)+20 : X(0)-20; path += `C${ex} ${p.y} ${ex} ${y} ${x} ${y}`; } else { const my = (p.y + y) / 2; path += `C${p.x} ${my} ${x} ${my} ${x} ${y}`; } } else path += `L${x} ${y}`; }
+    const k = keyOf(s.it.d), st = stat(k), fut = k > tk, isT = k === tk;
+    const fill = st.chain ? s.it.fill : 'var(--paper)', strk = (st.chain || st.partial) ? s.it.fill : 'var(--sage2)';
+    beads += `<g class="b" data-act="goday" data-a="${k}" role="button" aria-label="${s.it.lab}, ${fmt(s.it.d)}${st.chain?', tamamlandı':''}">
       ${isT?`<circle cx="${x}" cy="${y}" r="18.5" fill="none" style="stroke:var(--gold)" stroke-width="2.2"/>`:''}
       <circle cx="${x}" cy="${y}" r="14" style="fill:${fill};stroke:${strk}" stroke-width="${st.partial&&!st.chain?2.6:1.6}"/>
-      <text x="${x}" y="${y+4}" text-anchor="middle" font-size="11.5" font-weight="700" style="fill:${st.chain?'var(--paper)':'var(--muted)'};font-family:var(--sans)" ${fut&&!st.chain?'opacity=".55"':''}>${i}</text>
+      <text x="${x}" y="${y+4}" text-anchor="middle" font-size="${s.it.lab.length>2?10:11.5}" font-weight="700" style="fill:${st.chain?'var(--paper)':'var(--muted)'};font-family:var(--sans)" ${fut&&!st.chain?'opacity=".55"':''}>${s.it.lab}</text>
       ${kd.has(k)?`<path d="M${x+11} ${y-17}l1.6 3.4 3.6.4-2.7 2.4.8 3.6-3.3-1.9-3.3 1.9.8-3.6-2.7-2.4 3.6-.4z" style="fill:var(--gold)"/>`:''}</g>`;
-  }
-  MONTHS.forEach((M, mi) => { const y = rowY(mi*3) - 26; labels += `<text x="${mi===2?392:8}" y="${y}" text-anchor="${mi===2?'end':'start'}" font-size="13" font-weight="700" style="fill:var(--muted);font-family:var(--sans)">${M.name} · ${M.days} gün</text>`; });
-  let path = ''; pts.forEach(([x,y,row], j) => { if (j===0) { path += `M${x} ${y}`; return; } const [px,py,prow] = pts[j-1]; if (row !== prow) { const ex = row%2 ? 26+9*38+20 : 6; path += `C${ex} ${py} ${ex} ${y} ${x} ${y}`; } else path += `L${x} ${y}`; });
-  const H = rowY(8) + 30;
-  return `<svg viewBox="0 0 400 ${H}" role="img" aria-label="Zinciri kırma: 89 boncuk"><path d="${path}" fill="none" style="stroke:var(--sand2)" stroke-width="2"/>${labels}${beads}</svg>`;
+  });
+  gInfo.forEach(g => { const y = Y(g.row, g.gi) - 26, prevCol = g.gi > 0 ? slots.filter(x=>x.gi===g.gi-1).pop().col : -1, right = g.gi > 0 && prevCol !== 9 && g.ltr; labels += `<text x="${right?392:8}" y="${y}" text-anchor="${right?'end':'start'}" font-size="13" font-weight="700" style="fill:var(--muted);font-family:var(--sans)">${groups[g.gi].label}</text>`; });
+  const last = slots[slots.length-1], H = last.y + 30;
+  return `<svg viewBox="0 0 400 ${H}" role="img" aria-label="Zinciri kırma boncukları"><path d="${path}" fill="none" style="stroke:var(--sand2)" stroke-width="2"/>${labels}${beads}</svg>`;
 }
+function prepCount(){ const ps = startKey(); if (!ps) return null; const n = diff(START, parse(ps)); let c = 0; for (let j=0;j<n;j++) if (stat(keyOf(addDays(parse(ps), j))).chain) c++; return { n, c }; }
+function streak(){ let d = now(); if (!stat(keyOf(d)).chain) d = addDays(d, -1); let n = 0; for (let i=0;i<130;i++) { const h = hijri(d); if (!(h.idx || h.prep)) break; if (!stat(keyOf(d)).chain) break; n++; d = addDays(d, -1); } return n; }
 function snakeSVG(filled){
   let s = '', pts = [];
   for (let i=1;i<=70;i++){ const row=Math.floor((i-1)/10), c0=(i-1)%10, col=row%2?9-c0:c0; pts.push([20+col*40, 20+row*36]); }
@@ -643,68 +718,88 @@ function greet(){ const h=now().getHours(); const g = h<5?'Hayırlı geceler':h<
 function nextEvent(fromKey){ return EVENTS.find(e => e.d >= fromKey && e.k !== 'ay') || null; }
 function goalItem(k, g, dd){ const on = dd.g && dd.g[g.id]; return `<button class="goal ${on?'on':''}" data-act="goal" data-a="${k}" data-b="${g.id}" aria-pressed="${on?'true':'false'}"><span class="box">${CHECK}</span><span class="gt">${esc(g.t)}</span>${g.custom?'<span class="tag">kendi hedefim</span>':''}</button>`; }
 function vBugun(){
-  const tk = todayKey(), vk = UI.view || tk, vd = parse(vk), h = hijri(vd), th = hijri(now());
-  let out = '';
-  // Kahraman alan
-  if (h.pre || h.post) {
-    const pre = h.pre, ev = nextEvent(tk);
-    const bayram = !pre && tk >= '2027-03-09' && tk <= '2027-03-11';
-    out += `<section class="hero"><div><div class="hi">${greet()}</div>
-      <div class="mon">${pre ? 'Üç aylara' : bayram ? 'Bayramın' : 'Yolculuk'}</div>
-      <div class="day">${pre ? `${h.until} gün kaldı` : bayram ? 'mübarek olsun' : 'burada bitmiyor'}</div>
-      <div class="greg">${fmtL(vd)}</div>
-      <div class="theme">${pre ? `<span class="chip gold">Regaip Kandili ile başlıyor</span>` : `<span class="chip">${chainCount()} / 89 boncuk</span>`}</div>
-      ${pre ? `<div class="daynav"><button class="btn small" data-act="goday" data-a="${keyOf(START)}">İlk günü gör ›</button></div>` : ''}
-      </div>${windowArt(pre ? 2.2 : 1.5, pre && h.until<=1)}</section>`;
-    out += installCard();
-    if (pre) {
-      out += kandilSoon(tk);
-      out += `<div class="sec-t"><h2>Yolculuğa hazırlık</h2></div><div class="card stack">
-        ${prepRow('1','Bu ajanda sana eşlik etsin','Nasıl kullanacağını kısaca oku.','open','intro')}
-        ${prepRow('2','Hedeflerini seç','Hepsini yapmak zorunda değilsin; sana uyanları işaretle.','open','goals')}
-        ${prepRow('3','Adını yaz','Sana adınla “hayırlı akşamlar” diyebileyim.','open','settings')}
-        ${prepRow('4','Tövbe ve istiğfarla başla','Cevşen’in başındaki tövbe duası ve Seyyidü’l-istiğfar.','tab','dualar')}
-      </div>`;
-    } else {
-      out += `<div class="card" style="margin-top:14px"><p style="margin:0">Bu aylarda kazandığın küçük bir alışkanlığı seç ve ona hayatında yer açmaya devam et. Rabbim niyetlerini ve gayretini kabul etsin.</p>
-        <div class="row" style="margin-top:12px"><button class="btn" data-act="open" data-a="list" data-b="sonra">Ramazan’dan sonra devam edeceklerim</button><button class="btn soft" data-act="open" data-a="list" data-b="sukur">Şükür sayfam</button></div></div>`;
-    }
-    return out + quote();
-  }
-  const M = MONTHS[h.m], z = M.zikir[h.period], dd = day(vk), st = stat(vk), isToday = vk === tk;
-  const ev = nextEvent(tk);
-  const kd = EVENTS.find(e => e.k==='kandil' && e.d===vk);
-  out += `<section class="hero m${h.m}"><div><div class="hi">${isToday ? greet() : (vk < tk ? 'Geçmiş bir gün' : 'İleri bir gün')}</div>
-    <div class="mon">${M.name}</div><div class="day">${h.day}. gün <span class="muted small">· ${h.idx}/89</span></div>
-    <div class="greg">${fmtL(vd)}</div>
-    <div class="theme row" style="gap:6px">${kd?`<span class="chip gold">${esc(kd.t)} bu akşam</span>`:`<span class="chip ${h.m===1?'rose':h.m===2?'gold':''}">${esc(M.theme)}</span>`}${!kd && ev && isToday ? `<span class="chip gold">${esc(ev.t.replace(/ \(.*\)/,''))} · ${countdown(diff(parse(ev.d), now()))}</span>` : ''}</div>
-    <div class="daynav"><button data-act="daystep" data-a="-1" aria-label="Önceki gün">‹</button><button data-act="daystep" data-a="1" aria-label="Sonraki gün">›</button>${isToday?'':`<button class="btn small soft" data-act="goday" data-a="${tk}">Bugüne dön</button>`}</div>
-    </div>${windowArt(h.day + (h.m===0?0:0.4), !!kd)}</section>`;
+  const tk = todayKey(), vk = UI.view || tk, vd = parse(vk), h = hijri(vd);
+  if (h.post) return vPost(vd, h);
+  if (h.pre && !h.prep) return vPre(vd, h);
+  return vDay(vk, vd, h);
+}
+function heroWrap(cls, left, art){ return `<section class="hero ${cls}"><div>${left}</div>${art}</section>`; }
+function vPre(vd, h){
+  const tk = todayKey();
+  let out = heroWrap('', `<div class="hi">${greet()}</div><div class="mon">Üç aylara</div><div class="day">${h.until} gün kaldı</div><div class="greg">${fmtL(vd)}</div>
+    <div class="theme"><span class="chip gold">Regaip Kandili ile başlıyor</span></div>`, windowArt(Math.max(25.5, 29.3 - h.until*0.35), h.until<=1));
+  out += installCard() + kandilSoon(tk);
+  out += `<div class="card cta" style="margin-top:14px"><h3>Beklemeden başlamak ister misin?</h3><p class="small muted" style="margin:6px 0 12px">Hazırlık günleriyle bugünden hedeflerini ve tesbihatını işaretlemeye başla. Bu günler zincirde “Hazırlık” boncukları olarak görünür.</p>
+    <button class="btn" data-act="startnow">Bugünden başla</button></div>`;
+  out += `<div class="sec-t"><h2>Yolculuğa hazırlık</h2></div><div class="card stack">
+    ${prepRow('1','Bu ajanda sana eşlik etsin','Nasıl kullanacağını kısaca oku.','open','intro')}
+    ${prepRow('2','Hedeflerini seç','Hepsini yapmak zorunda değilsin; sana uyanları işaretle.','open','goals')}
+    ${prepRow('3','Günlük tesbihatını ayarla','Estağfirullah, Lâ ilâhe illallâh, salavat, Allah ve İhlâs için hedefler.','open','tesbih')}
+    ${prepRow('4','Tövbe ve istiğfarla başla','Cevşen’in başındaki tövbe duası ve Seyyidü’l-istiğfar.','tab','dualar')}
+  </div>`;
+  return out + quote();
+}
+function vPost(vd, h){
+  const tk = todayKey(), bayram = tk >= '2027-03-09' && tk <= '2027-03-11';
+  let out = heroWrap('', `<div class="hi">${greet()}</div><div class="mon">${bayram?'Bayramın':'Yolculuk'}</div><div class="day">${bayram?'mübarek olsun':'burada bitmiyor'}</div><div class="greg">${fmtL(vd)}</div>
+    <div class="theme"><span class="chip">${chainCount()} / 89 boncuk</span></div>`, windowArt(1.5, false));
+  out += `<div class="card" style="margin-top:14px"><p style="margin:0">Bu aylarda kazandığın küçük bir alışkanlığı seç ve ona hayatında yer açmaya devam et. Rabbim niyetlerini ve gayretini kabul etsin.</p>
+    <div class="row" style="margin-top:12px"><button class="btn" data-act="open" data-a="list" data-b="sonra">Ramazan’dan sonra devam edeceklerim</button><button class="btn soft" data-act="open" data-a="list" data-b="sukur">Şükür sayfam</button></div></div>`;
+  out += tesbihCard(tk, true);
+  return out + quote();
+}
+function tesbihCard(vk, isToday){
+  const L = zList().filter(z => z.on && z.daily > 0); if (!L.length) return '';
+  const zc = day(vk).zc || {}, done = L.filter(z => (zc[z.id]||0) >= z.daily).length;
+  return `<div class="sec-t"><h2>Günlük tesbihatım</h2><a data-act="open" data-a="tesbih">Hedefler</a></div><div class="card tesbih">
+  <div class="row" style="justify-content:space-between;margin-bottom:4px"><span class="small muted">${isToday?'Bugün':'Bu gün'} ${done}/${L.length} tamam</span>${isToday?'<span class="small muted">Saymak için dokun</span>':''}</div>
+  ${L.map(z => { const v = zc[z.id]||0, p = Math.min(100, Math.round(v/z.daily*100)), tot = S.counters[z.id]||0;
+    return `<button class="tz ${v>=z.daily?'on':''}" ${isToday?`data-act="zgo" data-a="${z.id}"`:'disabled'}><span class="tz-n"><b>${esc(z.name)}</b><span>Toplam ${nf(tot)}${z.total?` / ${nf(z.total)}`:''}</span></span><span class="tz-v">${v>=z.daily?CHECK:''}${nf(v)} / ${nf(z.daily)}</span><span class="prog tz-p"><i style="width:${p}%"></i></span></button>`; }).join('')}</div>`;
+}
+function vDay(vk, vd, h){
+  const tk = todayKey(), isToday = vk === tk, dd = day(vk), st = stat(vk), prep = !!h.prep;
+  const M = prep ? null : MONTHS[h.m], ev = nextEvent(tk), kd = EVENTS.find(e => e.k==='kandil' && e.d===vk), sk = isToday ? streak() : 0;
+  const chips = [];
+  if (kd) chips.push(`<span class="chip gold">${esc(kd.t)} bu akşam</span>`);
+  else chips.push(prep ? `<span class="chip gold">Üç aylara ${h.until} gün</span>` : `<span class="chip ${h.m===1?'rose':h.m===2?'gold':''}">${esc(M.theme)}</span>`);
+  if (!kd && ev && isToday && !prep) chips.push(`<span class="chip gold">${esc(ev.t.replace(/ \(.*\)/,''))} · ${countdown(diff(parse(ev.d), now()))}</span>`);
+  if (sk >= 2) chips.push(`<span class="chip">${sk} gündür zincir sürüyor</span>`);
+  let out = heroWrap(prep ? 'mP' : 'm'+h.m, `<div class="hi">${isToday ? greet() : (vk < tk ? 'Geçmiş bir gün' : 'İleri bir gün')}</div>
+    <div class="mon">${prep ? 'Hazırlık' : M.name}</div><div class="day">${prep ? `${h.pday}. gün` : `${h.day}. gün <span class="muted small">· ${h.idx}/89</span>`}</div>
+    <div class="greg">${fmtL(vd)}</div><div class="theme row" style="gap:6px">${chips.join('')}</div>
+    <div class="daynav"><button data-act="daystep" data-a="-1" aria-label="Önceki gün">‹</button><button data-act="daystep" data-a="1" aria-label="Sonraki gün">›</button>${isToday?'':`<button class="btn small soft" data-act="goday" data-a="${tk}">Bugüne dön</button>`}</div>`,
+    windowArt(prep ? Math.max(25.5, 29.3 - h.until*0.35) : h.day, !!kd));
   if (isToday) out += installCard() + kandilSoon(tk);
   // Günün zikri
-  const zc = dd.z || 0;
-  out += `<div class="sec-t"><h2>Günün zikri</h2><a data-act="zgo">Zikirmatik ›</a></div>
-  <div class="card zk"><div><p class="ar" style="margin:0">${z.ar}</p><div class="zk-ok">${esc(z.ok)}</div><p class="small muted" style="margin:4px 0 0">${esc(z.tr)}</p><p class="small" style="margin:8px 0 0">${['İlk','İkinci','Üçüncü'][h.period]} 10 gün · günde 100 defa</p></div>
-  <button class="ring" data-act="zmini" data-a="${vk}" aria-label="Bir say: ${zc} / 100">${ring(zc,100,76,M.fill)}<b>${zc>=100?'✓':zc}</b></button></div>`;
+  if (prep) {
+    out += `<div class="sec-t"><h2>Hazırlık günü</h2></div><div class="card"><p style="margin:0">Üç aylara tövbe ve istiğfarla girmek için güzel bir zaman. Günlük tesbihatına bugünden başla; Recep’in zikirleri 10 Aralık’ta açılır.</p>
+      <div class="row" style="margin-top:12px"><button class="btn small" data-act="tab" data-a="dualar">Tövbe duasını oku</button><button class="btn small soft" data-act="open" data-a="month" data-b="0">Recep’e göz at</button></div></div>`;
+  } else {
+    const z = M.zikir[h.period], zc = dd.z || 0;
+    out += `<div class="sec-t"><h2>Günün zikri</h2><a data-act="zgo" data-a="gunun">Zikirmatik ›</a></div>
+    <div class="card zk"><div><p class="ar" style="margin:0">${z.ar}</p><div class="zk-ok">${esc(z.ok)}</div><p class="small muted" style="margin:4px 0 0">${esc(z.tr)}</p><p class="small" style="margin:8px 0 0">${M.name} · ${['ilk','ikinci','üçüncü'][h.period]} 10 gün · günde 100 defa</p></div>
+    <button class="ring" ${isToday?`data-act="zmini" data-a="${vk}"`:`data-act="zday" data-a="${vk}"`} aria-label="${isToday?'Bir say':'İşaretle'}: ${zc} / 100">${ring(zc,100,76,M.fill)}<b>${zc>=100?'✓':zc}</b></button></div>`;
+  }
+  out += tesbihCard(vk, isToday);
   // Hedefler
-  const pct = st.gs.length ? Math.round(st.done/st.gs.length*100) : 0;
+  const pct = st.gs.length ? Math.round(st.done/st.gs.length*100) : 0, fill = prep ? 'var(--green-d)' : M.fill;
   out += `<div class="sec-t"><h2>${isToday?'Bugünün':'Günün'} hedefleri</h2><a data-act="open" data-a="goals">Düzenle</a></div>
   <div class="card"><div class="row"><div class="grow prog"><i style="width:${pct}%"></i></div><span class="small muted">${st.done}/${st.gs.length}</span></div>
   ${st.gs.length ? st.gs.map(g => goalItem(vk, g, dd)).join('') : '<p class="empty">Henüz hedef seçmedin. “Düzenle”den sana uygun olanları seç.</p>'}
   ${isW()?`<button class="switch ${dd.mz?'on':''}" data-act="mazeret" data-a="${vk}" aria-pressed="${dd.mz?'true':'false'}"><span class="sw"></span><span>Mazeret günüm — namaz, oruç ve Kur’an hedeflerini bugün gizle</span></button>
   ${dd.mz?'<p class="note">Bugün zikir, dua, istiğfar ve iyilikle devam. Bu da kıymetli bir gün.</p>':''}`:''}
-  ${teravihRow(vk, h)}
-  <div class="bead-done ${st.chain?'ok':''}"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="13" style="fill:${st.chain?'var(--paper)':'var(--paper)'};stroke:${M.fill}" stroke-width="2"/>${st.chain?`<circle cx="17" cy="17" r="8" style="fill:${M.fill}"/>`:''}</svg>
-    <div class="grow small"><b>${st.chain ? `${h.idx}. boncuk boyandı` : 'Zinciri kırma'}</b><br>${st.chain ? 'Bugün de zincire bir halka ekledin.' : 'Hedeflerini tamamlayınca boncuk kendiliğinden boyanır.'}</div>
+  ${prep ? '' : teravihRow(vk, h)}
+  <div class="bead-done ${st.chain?'ok':''}" style="${st.chain?`background:${fill}`:''}"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="13" style="fill:var(--paper);stroke:${fill}" stroke-width="2"/>${st.chain?`<circle cx="17" cy="17" r="8" style="fill:${fill}"/>`:''}</svg>
+    <div class="grow small"><b>${st.chain ? (prep ? `${h.pday}. hazırlık boncuğu boyandı` : `${h.idx}. boncuk boyandı`) : 'Zinciri kırma'}</b><br>${st.chain ? 'Zincire bir halka daha eklendi.' : 'Hedeflerin tamamlanınca boncuk kendiliğinden boyanır.'}</div>
     <button class="btn small ${st.chain?'soft':''}" data-act="chain" data-a="${vk}">${st.chain?'Geri al':'Boya'}</button></div>
   <p class="src" style="margin:10px 2px 0">Boş kalan kutular o günkü hâlini anlatır; yargılamaz. Ertesi gün kaldığın yerden devam et.</p></div>`;
   // Kısayollar
   const w = weekOfKey(vk), wd = w ? getP(['weeks', String(w.n)], {}) : {};
-  const yk = day(vk).y || {}, yN = YATMADAN.filter((_,i)=>yk[i]).length;
-  const fri = vd.getDay()===5 || vd.getDay()===4;
-  out += `<div class="sec-t"><h2>Bu hafta ve bu ay</h2></div><div class="mini-cards">
+  const yk = dd.y || {}, yN = YATMADAN.filter((_,i)=>yk[i]).length, fri = vd.getDay()===5 || vd.getDay()===4;
+  const mi = prep ? 0 : h.m, MM = MONTHS[mi];
+  out += `<div class="sec-t"><h2>${prep?'Kısayollar':'Bu hafta ve bu ay'}</h2></div><div class="mini-cards">
     ${w?`<button class="mini tint-sage" data-act="open" data-a="week" data-b="${w.n}"><span class="small muted">${w.n}. hafta · ${fmt(parse(w.s))} – ${fmt(parse(w.e))}</span><h3>${wd.niyet ? esc(wd.niyet.slice(0,70)) : 'Haftanın niyetini yaz'}</h3><p>Çetele, öncelikler ve haftanın notları</p></button>`:''}
-    <button class="mini tint-${M.tint}" data-act="open" data-a="month" data-b="${h.m}"><span class="small muted">Ayın sayfası</span><h3>${esc(M.title)}</h3><p>Evde deneyelim: ${esc(M.evde.slice(0,60))}…</p></button>
+    <button class="mini tint-${MM.tint}" data-act="open" data-a="month" data-b="${mi}"><span class="small muted">${prep?'Yaklaşan ay':'Ayın sayfası'}</span><h3>${esc(MM.title)}</h3><p>Evde deneyelim: ${esc(MM.evde.slice(0,60))}…</p></button>
     ${fri?`<button class="mini tint-rose" data-act="open" data-a="cuma"><span class="small muted">${vd.getDay()===4?'Yarın cuma':'Bugün cuma'}</span><h3>Cuma ev rutinim</h3><p>${isW()?'Gusül, Kehf, salavat ve ailece dua':'Cuma namazı, gusül, Kehf ve salavat'}</p></button>`:''}
     <button class="mini" data-act="open" data-a="yatmadan" data-b="${vk}"><span class="small muted">${yN}/${YATMADAN.length} tamam</span><h3>Yatmadan önce</h3><p>Âyetü’l-Kürsî, üç ihlâs, tesbihat ve uyku duası</p></button>
   </div>`;
@@ -731,7 +826,7 @@ function vYolculuk(){
   const tk = todayKey(), cc = chainCount();
   let out = `<section class="card chain"><div class="row" style="justify-content:space-between"><div><h1 style="font-size:30px">Zinciri kırma</h1><p class="muted small" style="margin:4px 0 0">10 Aralık 2026 – 8 Mart 2027 · her boncuk bir gün</p></div><span class="chip">${cc} / 89</span></div>
   <div style="margin-top:12px">${chainSVG()}</div>
-  <div class="legend"><span><i style="background:var(--green)"></i>Recep</span><span><i style="background:var(--rosei)"></i>Şaban</span><span><i style="background:var(--gold)"></i>Ramazan</span><span><i style="border:2px solid var(--gold);background:transparent"></i>Bugün</span><span>★ Mübarek gece</span></div>
+  <div class="legend"><span><i style="background:var(--green)"></i>Recep</span><span><i style="background:var(--rosei)"></i>Şaban</span><span><i style="background:var(--gold)"></i>Ramazan</span>${(()=>{ const pc=prepCount(); return pc&&pc.n>0?`<span><i style="background:var(--green-d)"></i>Hazırlık ${pc.c}/${pc.n}</span>`:''; })()}<span><i style="border:2px solid var(--gold);background:transparent"></i>Bugün</span><span>★ Mübarek gece</span></div>
   <p class="src" style="margin:8px 0 0">Bir boncuğa dokunarak o günün hedeflerini açabilirsin.</p></section>`;
   out += `<div class="sec-t"><h2>Aylar</h2></div><div class="months">${MONTHS.map((M,i)=>{ let n=0; for(let j=0;j<M.days;j++) if(stat(keyOf(dateOfIdx(M.start+j))).chain) n++; return `<button class="mcard tint-${M.tint}" data-act="open" data-a="month" data-b="${i}"><span class="t">${M.from} – ${M.to}</span><h3>${M.name}</h3><span class="t">Ayın teması: ${M.theme}</span><div class="prog"><i style="width:${Math.round(n/M.days*100)}%;background:${M.fill}"></i></div><span class="t">${n}/${M.days} gün</span></button>`; }).join('')}</div>`;
   out += `<div class="sec-t"><h2>Haftalar</h2></div><div class="card" style="padding:6px 14px">${WEEKS.map(w=>{ const ds=weekDays(w), M=MONTHS[w.m], cur = tk>=w.s && tk<=w.e; return `<button class="wk" data-act="open" data-a="week" data-b="${w.n}"><span class="n" style="background:${cur?M.fill:'var(--'+M.tint+')'};color:${cur?'var(--paper)':'inherit'}">${w.n}</span><span class="grow"><b>${M.name} · ${fmt(parse(w.s))} – ${fmt(parse(w.e))}</b><span class="dots">${ds.map(d=>`<i class="${stat(keyOf(d)).chain?'f':''}"></i>`).join('')}</span></span><span class="muted" aria-hidden="true">›</span></button>`; }).join('')}</div>`;
@@ -741,51 +836,69 @@ function vYolculuk(){
 }
 
 // ---------- ZİKİR ----------
+function zList(){
+  const out = [], cfg = S.settings.zcfg || {};
+  for (const b of BIG) { if (b.free) continue; const c = Object.assign({ daily:b.daily, total:b.goal, on:1 }, cfg[b.id] || {}); out.push({ id:b.id, name:b.name, ar:b.ar, ok:b.ok, tr:b.tr, daily:Math.max(0, +c.daily||0), total:Math.max(0, +c.total||0), on:c.on!==0 }); }
+  for (const u of (S.settings.ztes || [])) out.push({ id:u.id, name:u.name || 'Tesbihim', ar:u.ar || '', ok:u.ok || u.name || '', tr:u.tr || '', daily:Math.max(0, +u.daily||0), total:Math.max(0, +u.total||0), on:u.on!==0, custom:1 });
+  return out;
+}
+const zItem = id => zList().find(z => z.id === id);
+function allTesbihDone(k){ const L = zList().filter(z => z.on && z.daily > 0), zc = day(k).zc || {}; return L.length > 0 && L.every(z => (zc[z.id]||0) >= z.daily); }
+function nextTesbih(exceptId){ const zc = day(todayKey()).zc || {}; return zList().find(z => z.on && z.daily > 0 && z.id !== exceptId && (zc[z.id]||0) < z.daily); }
 function zState(){
   const mode = S.settings.zmode || 'gunun';
   if (mode === 'gunun') {
     const h = hijri(now());
     if (h.pre || h.post) return { mode, off:true, h };
-    const z = MONTHS[h.m].zikir[h.period]; const k = todayKey();
-    return { mode, ar:z.ar, ok:z.ok, tr:z.tr, val:day(k).z||0, goal:100, label:`${MONTHS[h.m].name} ${h.day}. gün · ${['ilk','ikinci','üçüncü'][h.period]} 10 gün`, color:MONTHS[h.m].fill };
+    const z = MONTHS[h.m].zikir[h.period];
+    return { mode, ar:z.ar, ok:z.ok, tr:z.tr, val:day(todayKey()).z||0, daily:100, label:`${MONTHS[h.m].name} ${h.day}. gün · ${['ilk','ikinci','üçüncü'][h.period]} 10 gün`, color:MONTHS[h.m].fill };
   }
-  const B = BIG.find(b => b.id === mode) || BIG[5];
-  return { mode, ar:B.ar, ok:B.ok, tr:B.tr, val:S.counters[B.id]||0, big:B.goal, free:B.free, name:B.name, color:'var(--green)' };
+  if (mode === 'serbest') { const B = BIG.find(b => b.free), t = S.counters.serbest||0; return { mode, free:1, ar:'', ok:B.ok, tr:B.tr, name:B.name, val:t, total:t, color:'var(--green)' }; }
+  const z = zItem(mode);
+  if (!z) { S.settings.zmode = 'gunun'; return zState(); }
+  return { mode, z, ar:z.ar, ok:z.ok, tr:z.tr, name:z.name, val:(day(todayKey()).zc||{})[z.id]||0, total:S.counters[z.id]||0, daily:z.daily, tgoal:z.total, color:'var(--green)',
+    label: z.daily ? `Günlük hedef ${nf(z.daily)}${z.total?` · toplam hedef ${nf(z.total)}`:''}` : (z.total ? `Toplam hedef ${nf(z.total)}` : '') };
 }
-function zView(z){
-  if (z.mode==='gunun') return { c: z.val, g: z.val>=100 ? 'Bugünün 100’ü tamam' : `/ 100`, p: z.val/100 };
-  if (z.big) { const st = Math.floor(z.val/1000); return { c: nf(z.val), g: `${st}. durak · hedef 70.000`, p: (z.val%1000)/1000 }; }
-  return { c: nf(z.val), g: `${Math.floor(z.val/100)} tur · her tur 100`, p: (z.val%100)/100 };
+function zView(s){
+  if (s.free) return { c:nf(s.total), g:`${Math.floor(s.total/100)} tur · her tur 100`, p:(s.total%100)/100 };
+  if (s.daily > 0) return { c:nf(s.val), g: s.val >= s.daily ? 'Günlük hedef tamam' : `bugün · hedef ${nf(s.daily)}`, p:s.val/s.daily, done:s.val >= s.daily };
+  return { c:nf(s.val), g:`bugün · toplam ${nf(s.total)}`, p:(s.val%100)/100 };
+}
+function totalLine(s){
+  if (s.mode === 'gunun' || s.free) return '';
+  const pct = s.tgoal ? Math.min(100, Math.round(s.total/s.tgoal*1000)/10) : 0;
+  return `<div class="ztot"><div class="row" style="justify-content:space-between"><span class="small muted">Toplam</span><b id="zt">${nf(s.total)}${s.tgoal?` / ${nf(s.tgoal)}`:''}</b></div>${s.tgoal?`<div class="prog" style="margin-top:6px"><i id="ztb" style="width:${pct}%"></i></div>`:''}</div>`;
 }
 function vZikir(){
-  const z = zState(), cur = S.settings.zmode || 'gunun';
-  const modes = [['gunun','Günün zikri'], ...BIG.map(b=>[b.id,b.name])];
-  let out = `<div class="modes" role="group" aria-label="Zikir seç">${modes.map(([id,n])=>`<button data-act="zmode" data-a="${id}" aria-pressed="${cur===id}">${n}</button>`).join('')}</div>`;
-  if (z.off) {
-    return out + `<div class="card zm"><h2>Günün zikri</h2><p class="muted">${z.h.pre ? `Üç aylar ${z.h.until===1?'yarın':z.h.until+' gün sonra'} başlıyor. Recep’in ilk on gününün zikri:` : 'Üç aylar tamamlandı. Dilersen 70.000’lik hedeflerine ya da serbest sayaca devam edebilirsin.'}</p>${z.h.pre?`<p class="ar">${MONTHS[0].zikir[0].ar}</p><div class="ok">${MONTHS[0].zikir[0].ok}</div>`:''}<div class="zbar"><button class="btn soft" data-act="zmode" data-a="serbest">Serbest sayaçla çek</button></div></div>`;
+  const s = zState(), cur = S.settings.zmode || 'gunun';
+  const modes = [['gunun','Günün zikri'], ...zList().filter(z=>z.on).map(z=>[z.id,z.name]), ['serbest','Serbest sayaç']];
+  let out = `<div class="modes" role="group" aria-label="Zikir seç">${modes.map(([id,n])=>`<button data-act="zmode" data-a="${id}" aria-pressed="${cur===id}">${esc(n)}</button>`).join('')}<button data-act="open" data-a="tesbih" class="madd">+ Tesbih ekle</button></div>`;
+  if (s.off) {
+    out += `<div class="card zm"><h2>Günün zikri</h2><p class="muted">${s.h.pre ? `Recep’in zikirleri ${s.h.until===1?'yarın':s.h.until+' gün sonra'} başlıyor. İlk on günün zikri:` : 'Üç aylar tamamlandı. Günlük tesbihatına ve toplam hedeflerine devam edebilirsin.'}</p>${s.h.pre?`<p class="ar">${MONTHS[0].zikir[0].ar}</p><div class="ok">${MONTHS[0].zikir[0].ok}</div>`:''}
+      <div class="zbar">${zList().filter(z=>z.on&&z.daily>0).slice(0,3).map(z=>`<button class="btn soft small" data-act="zmode" data-a="${z.id}">${esc(z.name)}</button>`).join('')}</div></div>`;
+    return out + tesbihCard(todayKey(), true);
   }
-  const v = zView(z), C = 2*Math.PI*46;
-  out += `<section class="card zm">${z.label?`<span class="chip">${esc(z.label)}</span>`:''}
-    ${z.ar?`<p class="ar" style="margin:12px 0 0">${z.ar}</p>`:''}<div class="ok">${esc(z.ok)}</div><p class="small muted" style="margin:4px 0 0">${esc(z.tr)}</p>
-    <button class="tap ${z.mode==='gunun'&&z.val>=100?'done':''}" id="tap" data-act="ztap" aria-label="Bir say">
-      <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" style="stroke:var(--sage)" stroke-width="3"/><circle id="zr" cx="50" cy="50" r="46" fill="none" style="stroke:${z.color}" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-Math.min(1,v.p))).toFixed(1)}"/></svg>
+  const v = zView(s), C = 2*Math.PI*46, nx = v.done ? nextTesbih(s.mode) : null;
+  out += `<section class="card zm">${s.label?`<span class="chip">${esc(s.label)}</span>`:''}
+    ${s.ar?`<p class="ar" style="margin:12px 0 0">${s.ar}</p>`:''}<div class="ok">${esc(s.ok)}</div>${s.tr?`<p class="small muted" style="margin:4px 0 0">${esc(s.tr)}</p>`:''}
+    <button class="tap ${v.done?'done':''}" id="tap" data-act="ztap" aria-label="Bir say">
+      <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" style="stroke:var(--sage)" stroke-width="3"/><circle id="zr" cx="50" cy="50" r="46" fill="none" style="stroke:${s.color}" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-Math.min(1,v.p))).toFixed(1)}"/></svg>
       <span><span class="c" id="zc">${v.c}</span><span class="g" id="zg" style="display:block">${v.g}</span></span></button>
     <p class="small muted" style="margin:0">Dairenin herhangi bir yerine dokun.</p>
+    ${totalLine(s)}
+    ${nx?`<button class="btn" style="margin-top:12px" data-act="zmode" data-a="${nx.id}">Sıradaki: ${esc(nx.name)} ›</button>`:''}
     <div class="zbar"><button class="btn ghost small" data-act="zundo">−1 geri al</button>
-      <span class="row" style="gap:6px"><input type="number" id="zadd" inputmode="numeric" min="1" placeholder="Adet" style="width:96px" aria-label="Eklenecek adet"><button class="btn small soft" data-act="zaddbtn">Ekle</button></span>
-      ${z.free?`<button class="btn ghost small" data-act="zreset">Sıfırla</button>`:''}</div>
+      <span class="row" style="gap:6px;flex-wrap:nowrap"><input type="number" id="zadd" inputmode="numeric" min="1" placeholder="Adet" style="width:96px" aria-label="Eklenecek adet"><button class="btn small soft" data-act="zaddbtn">Ekle</button></span>
+      ${s.free?`<button class="btn ghost small" data-act="zreset">Sıfırla</button>`:''}</div>
     <div class="zbar">${[33,100,1000].map(n=>`<button class="chip" data-act="zplus" data-a="${n}">+${nf(n)}</button>`).join('')}</div>
-    <p class="src" style="margin:12px 0 0">Tesbihle çektiklerini “Ekle” ile topluca girebilirsin.</p>
+    <p class="src" style="margin:12px 0 0">Tesbihle çektiklerini “Ekle” ile topluca girebilirsin; hem bugüne hem toplama eklenir.</p>
     <div class="confirm row" id="zconf" style="justify-content:center"><span class="small">Sayaç sıfırlansın mı?</span><button class="btn small" data-act="zresetok">Evet</button><button class="btn small ghost" data-act="zresetno">Vazgeç</button></div></section>`;
-  if (z.big) {
-    const st = Math.floor(z.val/1000);
-    out += `<div class="sec-t"><h2>70.000 ${esc(z.name)} hedefim</h2><span class="small muted">${st}/70 durak</span></div><div class="card snake">${snakeSVG(Math.min(70,st))}<p class="src" style="margin:8px 0 0">Her durak 1.000. Bu hedefi üç aylardan sonra da sürdürebilirsin.</p></div>`;
+  if (s.tgoal && s.tgoal % 70 === 0) {
+    const per = s.tgoal/70, stn = Math.floor(s.total/per);
+    out += `<div class="sec-t"><h2>${nf(s.tgoal)} ${esc(s.name)} hedefim</h2><span class="small muted">${Math.min(70,stn)}/70 durak</span></div><div class="card snake">${snakeSVG(Math.min(70,stn))}<p class="src" style="margin:8px 0 0">Her durak ${nf(per)}. Bu hedefi üç aylardan sonra da sürdürebilirsin.</p></div>`;
   }
-  if (z.mode === 'gunun') {
-    const h = hijri(now()), M = MONTHS[h.m];
-    out += `<div class="sec-t"><h2>${M.name} ayı zikir çizelgem</h2><a data-act="open" data-a="month" data-b="${h.m}">Ayın sayfası ›</a></div><div class="card">${zikirChart(h.m)}</div>`;
-  }
-  out += `<div class="sec-t"><h2>Toplamlarım</h2></div><div class="card"><div class="two">${BIG.filter(b=>!b.free).map(b=>`<div class="row"><span class="grow">${b.name}</span><b>${nf(S.counters[b.id]||0)}</b></div>`).join('')}</div></div>`;
+  if (s.mode === 'gunun') { const h = hijri(now()), M = MONTHS[h.m]; out += `<div class="sec-t"><h2>${M.name} ayı zikir çizelgem</h2><a data-act="open" data-a="month" data-b="${h.m}">Ayın sayfası ›</a></div><div class="card">${zikirChart(h.m)}</div>`; }
+  out += tesbihCard(todayKey(), true);
   return out;
 }
 function zikirChart(mi){
@@ -793,21 +906,29 @@ function zikirChart(mi){
   return [0,1,2].map(p => `<div style="margin-top:${p?14:0}px"><div class="row" style="justify-content:space-between"><b class="small">${['İlk','İkinci','Üçüncü'][p]} 10 gün</b><span class="small muted">${esc(M.zikir[p].ok)}</span></div><div class="circles ten" style="margin-top:6px">${Array.from({length:10},(_,j)=>{ const n=p*10+j+1; if (n>M.days) return `<span class="cir dash" title="Ay 30 gün sürdüğünde">${n}</span>`; const k=keyOf(dateOfIdx(M.start+n-1)); const f=(day(k).z||0)>=100; return `<button class="cir ${mi===1?'r':mi===2?'g':''} ${f?'f':''}" data-act="zday" data-a="${k}" aria-label="${n}. gün${f?' tamam':''}">${n}</button>`; }).join('')}</div></div>`).join('') + `<p class="src" style="margin:10px 0 0">${ZNOTE}${M.days===29?' Bu yıl Ramazan 29 gün; kesik çizgili daire 30 gün süren yıllar için.':''}</p>`;
 }
 function zUpdate(){
-  const z = zState(); if (z.off) return; const v = zView(z), C = 2*Math.PI*46;
-  const c=$('#zc'), g=$('#zg'), r=$('#zr'), t=$('#tap');
+  const s = zState(); if (s.off) return; const v = zView(s), C = 2*Math.PI*46;
+  const c=$('#zc'), g=$('#zg'), r=$('#zr'), t=$('#tap'), zt=$('#zt'), ztb=$('#ztb');
   if (!c) return; c.textContent=v.c; g.textContent=v.g; r.style.strokeDashoffset=(C*(1-Math.min(1,v.p))).toFixed(1);
-  t.classList.toggle('done', z.mode==='gunun' && z.val>=100);
+  t.classList.toggle('done', !!v.done);
+  if (zt) zt.textContent = nf(s.total) + (s.tgoal ? ` / ${nf(s.tgoal)}` : '');
+  if (ztb && s.tgoal) ztb.style.width = Math.min(100, s.total/s.tgoal*100) + '%';
 }
-function zSet(val, fromTap){
-  const z = zState(); if (z.off) return;
-  val = Math.max(0, Math.floor(val));
-  const before = z.val;
-  if (z.mode === 'gunun') { const k=todayKey(), dd=dayW(k); dd.z=val; if (val>=100) { dd.g=dd.g||{}; dd.g.zikir=true; } touch('days'); }
-  else { S.counters[z.mode]=val; touch('counters'); }
+function zAdd(n, fromTap){
+  const s = zState(); if (s.off) return; const tk = todayKey();
+  let before, after, tb = s.total||0, ta = tb;
+  if (s.mode === 'gunun') { const dd = dayW(tk); before = dd.z||0; after = Math.max(0, before+n); dd.z = after; if (after>=100) { dd.g=dd.g||{}; dd.g.zikir=true; } touch('days'); }
+  else if (s.free) { before = tb; after = Math.max(0, tb+n); ta = after; S.counters.serbest = after; touch('counters'); }
+  else { const dd = dayW(tk); dd.zc = dd.zc||{}; before = dd.zc[s.z.id]||0; const dn = Math.max(-before, n); after = before+dn; dd.zc[s.z.id] = after; ta = Math.max(0, tb+dn); S.counters[s.z.id] = ta; if (allTesbihDone(tk)) { dd.g=dd.g||{}; dd.g.zikir=true; } touch('days'); touch('counters'); }
   zUpdate();
-  const milestone = (z.mode==='gunun' && before<100 && val>=100) || (z.big && Math.floor(before/1000)<Math.floor(val/1000)) || (!z.big && z.mode!=='gunun' && Math.floor(before/100)<Math.floor(val/100));
-  try { if (navigator.vibrate) navigator.vibrate(milestone ? [70,50,70] : 12); } catch(e) {}
-  if (milestone) { render(); const t=$('#tap'); if (t){ t.classList.add('pulse'); } toast(z.mode==='gunun' ? 'Bugünün 100’ü tamam. Allah kabul etsin.' : z.big ? `${Math.floor(val/1000)}. durağa ulaştın` : 'Bir tur daha tamam'); }
+  const dailyHit = s.daily > 0 && before < s.daily && after >= s.daily;
+  const per = s.tgoal && s.tgoal % 70 === 0 ? s.tgoal/70 : 0, station = per && Math.floor(tb/per) < Math.floor(ta/per);
+  const tur = s.free && Math.floor(tb/100) < Math.floor(ta/100);
+  try { if (navigator.vibrate) navigator.vibrate(dailyHit||station ? [70,50,70] : tur ? 40 : 12); } catch(e) {}
+  if (dailyHit || station || (tur && !fromTap)) {
+    render(); const t = $('#tap'); if (t) t.classList.add('pulse');
+    if (dailyHit) { const nx = nextTesbih(s.mode); toast(nx ? `Günlük hedef tamam · sıradaki: ${nx.name}` : (allTesbihDone(tk) ? 'Bugünün tesbihatı tamam. Allah kabul etsin.' : 'Günlük hedef tamam. Allah kabul etsin.')); }
+    else if (station) toast(`${Math.floor(ta/per)}. durağa ulaştın`);
+  } else if (tur) toast('Bir tur daha tamam');
 }
 
 // ---------- DUALAR ----------
@@ -839,6 +960,7 @@ function listBlock(name, ph){
 // ---------- TAKİPLER ----------
 const TRACKERS = [
   ['goals','Maneviyat yolculuğum', () => `${allGoals().length} hedef seçili`],
+  ['tesbih','Günlük tesbihatım', () => `${zList().filter(z=>z.on&&z.daily>0).length} zikir · ${zList().filter(z=>z.on&&z.daily>0&&((day(todayKey()).zc||{})[z.id]||0)>=z.daily).length} bugün tamam`],
   ['meydan','Kendime meydan okuyorum', () => { const m=T('meydan'); return `${CHALLENGES.reduce((a,_,i)=>a+(m[i]||0),0)} / 160 daire`; }],
   ['hatim','Hatim çizelgem', () => { const t=T('hatim'), q=t.q||{}; let s=0; for(let i=1;i<=30;i++) s+=q[i]||0; return `${(t.done||0)?t.done+' hatim · ':''}${Math.round(s/4*10)/10} / 30 cüz`; }],
   ['teravih','Teravih çizelgem', () => `${Object.values(T('teravih')).filter(Boolean).length} / 29 gece`],
@@ -892,6 +1014,7 @@ const SHEETS = {
     <div class="card">${GOALS.filter(sexOk).map(g=>{ const on = S.settings.goals[g.id]!==false; return `<button class="goal ${on?'on':''}" data-act="gtoggle" data-a="${g.id}"><span class="box">${CHECK}</span><span class="gt">${esc(g.long)}${g.id==='oruc'?'<br><span class="small muted">Pazartesi ve perşembe görünür; Ramazan’da “Ramazan orucu” olur.</span>':''}</span></button>`; }).join('')}</div>
     <div class="sec-t"><h2>Kendi hedeflerim</h2></div><div class="card"><div class="row" style="flex-wrap:nowrap"><input type="text" id="in-goal" placeholder="Örn. 10 dakika kitap oku" aria-label="Yeni hedef"><button class="btn small" data-act="gadd">Ekle</button></div>
     ${cs.length?cs.map(c=>`<div class="list-item"><p>${esc(c.t)}</p><button class="x" data-act="gdel" data-a="${c.id}" aria-label="Sil">×</button></div>`).join(''):'<p class="empty">Henüz kendi hedefin yok.</p>'}</div>` }; },
+  tesbih(){ return { t:'Günlük tesbihatım', body:`<div class="sh-head tint-sage"><h1>Günlük tesbihatım</h1><p>Her gün çekmek istediğin zikirleri seç; günlük ve toplam hedeflerini dilediğin gibi değiştir.</p></div><div class="card">${tesbihEditor(true)}</div>` }; },
   meydan(){ const m=T('meydan'); return { t:'Kendime meydan okuyorum', body:`<div class="sh-head tint-rose"><h1>Kendime meydan okuyorum</h1><p>Aynı hedefi her tekrar ettiğinde soldan bir daire boya.</p></div><div class="card">${CHALLENGES.map((c,i)=>{ const n=m[i]||0; return `<div class="chal"><div class="row"><b>${esc(challengeT(i))}</b><span class="small muted">${n}/10</span></div><div class="circles">${Array.from({length:10},(_,j)=>`<button class="cir r ${j<n?'f':''}" data-act="meydan" data-a="${i}" data-b="${j}" aria-label="${j+1}"></button>`).join('')}</div></div>`; }).join('')}</div>` }; },
   hatim(){ const t=T('hatim'), q=t.q||{}; let s=0; for(let i=1;i<=30;i++) s+=q[i]||0; const all=s===120;
     return { t:'Hatim çizelgem', body:`<div class="sh-head tint-sage"><h1>Hatim çizelgem</h1><p>Her daire bir cüz. Yaklaşık beş sayfa okudukça bir dilim boya; dokundukça dilim eklenir.</p></div>
@@ -932,7 +1055,7 @@ const SHEETS = {
   list(arg){ const L = LISTS[arg] || LISTS.sukur; return { t:L.t, body:`<div class="sh-head tint-${arg==='sonra'?'sand':'rose'}"><h1>${L.t}</h1><p>${L.p}</p></div>${listBlock(arg, arg==='sukur'?'Bugün fark ettiğim nimet…':arg==='sonra'?'Ramazan’dan sonra da sürdüreceğim…':'Yaz…')}${arg==='sonra'?`<p class="quote" style="font-size:17px">Bu aylarda kazandığın küçük bir alışkanlığı seç ve ona hayatında yer açmaya devam et.</p>`:''}` }; },
   intro(){ return { t:'Bu ajanda sana eşlik etsin', body:`<div class="sh-head tint-sage"><h1>Bu ajanda sana eşlik etsin</h1><p>Recep, Şaban ve Ramazan · 10 Aralık 2026 – 8 Mart 2027</p></div>
     <div class="card"><p style="margin:0">İş, ev, aile… Günün içinde kendine ayırabildiğin dakikalar az olabilir. Bu ajanda o az dakikaları görünür kılmak için var: küçük bir zikir, bir sayfa meal, bir iyilik. Ramazan’a üç ay boyunca adım adım yürürken yanında olsun.</p></div>
-    <div class="sec-t"><h2>Nasıl kullanabilirsin?</h2></div><div class="card">${['Sana uyan hedefleri seç; hepsini yapmak zorunda değilsin.','Bir günü kaçırırsan ertesi gün kaldığın yerden devam et. Geçmiş günlere dönüp işaretleyebilirsin.','Boş kalan kutular hayatının o günkü hâlini anlatır, yargılamaz.','Hedeflerini tamamladığın gün, 89 boncukluk zincirde o günün boncuğu boyanır.',...(isW()?['Özel günlerinde “Mazeret günüm” düğmesiyle namaz, oruç ve Kur’an hedeflerini gizleyebilirsin; zikir ve duayla zincir devam eder.']:[]),'Kandil gecelerinde sana uygun programı seç; sayılı maddeleri dokunarak sayabilirsin.','Zikirmatikte günün zikrini, 70.000’lik hedeflerini ve serbest zikrini sayabilirsin.'].map(x=>`<div class="list-item"><span style="color:var(--gold)">✦</span><p>${x}</p></div>`).join('')}</div>
+    <div class="sec-t"><h2>Nasıl kullanabilirsin?</h2></div><div class="card">${['Sana uyan hedefleri seç; hepsini yapmak zorunda değilsin.','Bir günü kaçırırsan ertesi gün kaldığın yerden devam et. Geçmiş günlere dönüp işaretleyebilirsin.','Boş kalan kutular hayatının o günkü hâlini anlatır, yargılamaz.','Hedeflerini tamamladığın gün, 89 boncukluk zincirde o günün boncuğu boyanır.',...(isW()?['Özel günlerinde “Mazeret günüm” düğmesiyle namaz, oruç ve Kur’an hedeflerini gizleyebilirsin; zikir ve duayla zincir devam eder.']:[]),'Kandil gecelerinde sana uygun programı seç; sayılı maddeleri dokunarak sayabilirsin.','Günlük tesbihatında Estağfirullah, Lâ ilâhe illallâh, salavat, Allah ve İhlâs için günlük ve toplam hedeflerin var; zikirmatikte sayabilir, kendi tesbihini de ekleyebilirsin.','İstersen 1 Recep’i beklemeden hazırlık günleriyle başlayabilirsin; bu günler zincirde “H” boncukları olarak görünür.'].map(x=>`<div class="list-item"><span style="color:var(--gold)">✦</span><p>${x}</p></div>`).join('')}</div>
     <p class="quote">“Az da olsa devamlı olan amel…” Bu yolda samimiyetle yeniden başlayabilmek de kıymetli.<br><span class="src" style="font-style:normal">Buhârî, 6464</span></p>
     <p class="src">Bu uygulama, “Bir Anneyim · Maneviyat Ajandası (Üç Aylar 1448)” PDF’indeki plandan uyarlanmıştır. Tarihler Diyanet’in 2026–2027 dinî günler takvimine göredir.</p>` }; },
   install(){ const P = platform();
@@ -956,6 +1079,7 @@ const SHEETS = {
   settings(){ return { t:'Ayarlar ve yedek', body:`<div class="card"><label class="field"><span>Adın</span><input type="text" data-bind="settings|name" value="${esc(S.settings.name||'')}" placeholder="Selamlamada görünür"></label>
     <div class="field"><span>Arapça yazı boyutu</span><div class="tog"><button data-act="arsize" data-a="-2">A−</button><button data-act="arsize" data-a="2">A+</button><span class="ar" style="font-size:var(--arsize);line-height:1.4">بِسْمِ اللَّهِ</span></div></div>
     ${profileFields()}
+    <div class="field"><span>Günlük tesbihat</span><button class="btn small soft" data-act="open" data-a="tesbih">Zikirleri ve hedefleri düzenle</button></div>
 ${isStandalone()?'':`<div class="field"><span>Uygulama</span><button class="btn small soft" data-act="open" data-a="install">Telefona uygulama olarak ekle</button></div>`}
     <div class="field"><span>Hedefler</span><button class="btn small soft" data-act="open" data-a="goals">Maneviyat yolculuğumu düzenle</button></div></div>
     <div class="row" style="margin-top:14px"><button class="btn small ghost" data-act="onbagain">Başlangıç ayarlarını yeniden yap</button></div>
@@ -976,11 +1100,24 @@ function renderSheet(){
 
 // ---------- BAŞLANGIÇ (ilk açılış) ----------
 function choice(act, val, cur, title, sub){ return `<button class="pick ${cur===val?'on':''}" data-act="${act}" data-a="${val}" aria-pressed="${cur===val}"><b>${title}</b>${sub?`<span>${sub}</span>`:''}</button>`; }
+function palPicker(){
+  const cur = S.settings.pal || 'adacayi';
+  return `<div class="pals">${PALS.map(p=>`<button class="pal ${cur===p.id?'on':''}" data-act="setpal" data-a="${p.id}" aria-pressed="${cur===p.id}"><span class="sw3" style="background:${p.L.bg}"><i style="background:${p.L.green}"></i><i style="background:${p.L.rosei}"></i><i style="background:${p.L.gold}"></i></span><b>${p.name}</b></button>`).join('')}</div>`;
+}
+function modePicker(){ const st = S.settings; return `<div class="picks three">${choice('settheme','sys',st.theme||'sys','Telefona göre','')}${choice('settheme','light',st.theme||'sys','Açık','')}${choice('settheme','dark',st.theme||'sys','Koyu','')}</div>`; }
+function startPicker(){
+  const tk = todayKey(); if (tk >= START_KEY) return '';
+  const cur = startKey() ? 'now' : 'recep';
+  return `<div class="field"><span>Ne zaman başlamak istersin?</span><div class="picks">${choice('setstart','now',cur,'Bugünden','Hazırlık günleriyle hemen başla.')}${choice('setstart','recep',cur,'1 Recep’te','10 Aralık, Regaip Kandili ile.')}</div></div>`;
+}
+function kidsCur(){ const k = S.settings.kids; return k===1?'1':k===0?'0':''; }
 function profileFields(){
   const st = S.settings;
   return `<div class="field"><span>Cinsiyet</span><div class="picks">${choice('setg','k',st.gender,'Kadın','')}${choice('setg','e',st.gender,'Erkek','')}</div></div>
-  <div class="field"><span>Çocuğun var mı?</span><div class="picks">${choice('setkids','1',st.kids===0?'0':(st.kids===1?'1':''),'Evet','')}${choice('setkids','0',st.kids===0?'0':(st.kids===1?'1':''),'Hayır','')}</div></div>
-  <div class="field"><span>Görünüm</span><div class="picks three">${choice('settheme','sys',st.theme||'sys','Telefona göre','')}${choice('settheme','light',st.theme||'sys','Açık','')}${choice('settheme','dark',st.theme||'sys','Koyu','')}</div></div>`;
+  <div class="field"><span>Çocuğun var mı?</span><div class="picks">${choice('setkids','1',kidsCur(),'Evet','')}${choice('setkids','0',kidsCur(),'Hayır','')}</div></div>
+  ${startPicker()}
+  <div class="field"><span>Renk teması</span>${palPicker()}</div>
+  <div class="field"><span>Görünüm</span>${modePicker()}</div>`;
 }
 function goalsPicker(){
   const cs = S.settings.custom||[];
@@ -989,7 +1126,8 @@ function goalsPicker(){
   ${cs.map(c=>`<div class="list-item"><p>${esc(c.t)}</p><button class="x" data-act="gdel" data-a="${c.id}" aria-label="Sil">×</button></div>`).join('')}`;
 }
 function vOnb(){
-  const st = S.settings, step = UI.ob || 1, N = 4;
+  const st = S.settings, step = UI.ob || 1, N = 5;
+  if (step === 2 && st.start === undefined && todayKey() < START_KEY) st.start = todayKey();
   const dots = `<div class="ob-dots" aria-label="Adım ${step} / ${N}">${Array.from({length:N},(_,i)=>`<i class="${i+1<=step?'f':''}"></i>`).join('')}</div>`;
   const nav = (next, label, ok=true) => `<div class="ob-nav">${step>1?`<button class="btn ghost" data-act="obstep" data-a="${step-1}">Geri</button>`:'<span></span>'}<button class="btn" data-act="obstep" data-a="${next}" ${ok?'':'disabled aria-disabled="true" style="opacity:.45"'}>${label}</button></div>`;
   let body = '';
@@ -998,16 +1136,32 @@ function vOnb(){
     <p class="src">Adın yalnızca selamlamada görünür ve bu cihazda kalır.</p>${nav(2,'Devam')}`;
   if (step === 2) body = `<h1>Seni tanıyayım</h1><p class="muted">Bazı hedefler, kandil programları ve rutinler buna göre ayarlanır.</p>
     <div class="field"><span>Cinsiyet</span><div class="picks">${choice('setg','k',st.gender,'Kadın','Mazeret günü düğmesi ve hanımlara özel kandil programı eklenir.')}${choice('setg','e',st.gender,'Erkek','Cuma namazı ve cemaatle namaz hedefi eklenir.')}</div></div>
-    <div class="field"><span>Çocuğun var mı?</span><div class="picks">${choice('setkids','1',st.kids===1?'1':st.kids===0?'0':'','Evet','Çocukla kitap ve dua önerileri görünür.')}${choice('setkids','0',st.kids===1?'1':st.kids===0?'0':'','Hayır','Bu öneriler sevdiklerine göre değişir.')}</div></div>
-    ${nav(3,'Devam', !!st.gender && (st.kids===0||st.kids===1))}`;
+    <div class="field"><span>Çocuğun var mı?</span><div class="picks">${choice('setkids','1',kidsCur(),'Evet','Çocukla kitap ve dua önerileri görünür.')}${choice('setkids','0',kidsCur(),'Hayır','Bu öneriler sevdiklerine göre değişir.')}</div></div>
+    ${startPicker()}
+    ${nav(3,'Devam', !!st.gender && kidsCur()!=='')}`;
   if (step === 3) body = `<h1>Hedeflerini seç</h1><p class="muted">Sana uyanları işaretli bırak. Hepsini yapmak zorunda değilsin; sonra Ayarlar’dan değiştirebilirsin.</p><div class="card" style="margin-top:14px">${goalsPicker()}</div>${nav(4,'Devam')}`;
-  if (step === 4) body = `<h1>Görünüm</h1><p class="muted">Okuması rahat olsun.</p>
-    <div class="field"><span>Tema</span><div class="picks three">${choice('settheme','sys',st.theme||'sys','Telefona göre','')}${choice('settheme','light',st.theme||'sys','Açık','')}${choice('settheme','dark',st.theme||'sys','Koyu','')}</div></div>
+  if (step === 4) body = `<h1>Günlük tesbihatım</h1><p class="muted">Her gün çekmek istediğin zikirleri ve hedefleri seç. Toplam hedefler üç ay boyunca biriken sayıyı gösterir.</p><div class="card" style="margin-top:14px">${tesbihEditor(false)}</div>${nav(5,'Devam')}`;
+  if (step === 5) body = `<h1>Görünüm</h1><p class="muted">Sana iyi gelen renkleri seç.</p>
+    <div class="field"><span>Renk teması</span>${palPicker()}</div>
+    <div class="field"><span>Açık / koyu</span>${modePicker()}</div>
     <div class="field"><span>Arapça yazı boyutu</span><div class="tog"><button data-act="arsize" data-a="-2" aria-label="Küçült">A−</button><button data-act="arsize" data-a="2" aria-label="Büyüt">A+</button></div><p class="ar" style="margin:8px 0 0;text-align:center">اللَّهُمَّ بَارِكْ لَنَا فِي رَجَبٍ وَشَعْبَانَ، وَبَلِّغْنَا رَمَضَانَ</p></div>
     <div class="field"><span>Dualarda göster</span><div class="tog">${[['ar','Arapça'],['ok','Okunuş'],['tr','Anlam']].map(([k,n])=>`<button data-act="show" data-a="${k}" aria-pressed="${!!(st.show||{})[k]}">${n}</button>`).join('')}</div></div>
-    <div class="card tint-sage" style="margin-top:18px"><b>${st.name?esc(st.name)+', h':'H'}azırsın.</b><p class="small" style="margin:4px 0 0">${allGoals().length} hedef seçtin. Üç aylar 10 Aralık’ta Regaip Kandili ile başlıyor.</p></div>
+    <div class="card tint-sage" style="margin-top:18px"><b>${st.name?esc(st.name)+', h':'H'}azırsın.</b><p class="small" style="margin:4px 0 0">${allGoals().length} hedef ve ${zList().filter(z=>z.on&&z.daily>0).length} günlük tesbih seçtin. ${startKey()?'Hazırlık günlerin bugün başlıyor.':'Üç aylar 10 Aralık’ta Regaip Kandili ile başlıyor.'}</p></div>
     ${nav('done','Bismillah, başlayalım')}`;
   return `<section class="ob">${dots}${body}</section>`;
+}
+function tesbihEditor(full){
+  const L = zList();
+  const row = z => `<div class="zrow ${z.on?'':'off'}"><div class="row" style="flex-wrap:nowrap"><button class="goal ${z.on?'on':''}" style="border:0;padding:4px 0" data-act="ztoggle" data-a="${z.id}"><span class="box">${CHECK}</span><span class="gt"><b>${esc(z.name)}</b>${z.ar?` <span class="ar" style="font-size:20px;line-height:1.2">${z.ar.length>40?'':z.ar}</span>`:''}</span></button>${z.custom?`<button class="x" data-act="zcdel" data-a="${z.id}" aria-label="Sil">×</button>`:''}</div>
+    ${z.on?`<div class="znum"><label><span>Günlük</span><input type="number" inputmode="numeric" min="0" data-znum="${z.id}|daily" value="${z.daily||''}" placeholder="0"></label><label><span>Toplam hedef</span><input type="number" inputmode="numeric" min="0" data-znum="${z.id}|total" value="${z.total||''}" placeholder="yok"></label></div>`:''}</div>`;
+  return `${L.map(row).join('')}
+  <details class="more" ${full?'open':''} style="margin-top:12px"><summary>+ Kendi tesbihini ekle</summary>
+    <label class="field"><span>Adı</span><input type="text" id="nz-name" placeholder="Örn. Sübhânallâhi ve bi-hamdihî"></label>
+    <label class="field"><span>Arapçası (isteğe bağlı)</span><input type="text" id="nz-ar" dir="rtl" placeholder="سُبْحَانَ اللَّهِ وَبِحَمْدِهِ"></label>
+    <label class="field"><span>Anlamı (isteğe bağlı)</span><input type="text" id="nz-tr" placeholder="Allah’ı hamd ile tesbih ederim."></label>
+    <div class="znum"><label><span>Günlük hedef</span><input type="number" id="nz-daily" inputmode="numeric" min="0" value="100"></label><label><span>Toplam hedef</span><input type="number" id="nz-total" inputmode="numeric" min="0" placeholder="yok"></label></div>
+    <button class="btn small" style="margin-top:12px" data-act="zcadd">Tesbihi ekle</button></details>
+  <p class="src" style="margin:10px 0 0">Günlük hedefi 0 olan zikirler sadece zikirmatikte görünür. Toplam hedef 70.000 gibi 70’e bölünebilen bir sayıysa 70 duraklı yol da çizilir.</p>`;
 }
 
 // ---------- ANA ÇİZİM ----------
@@ -1042,17 +1196,17 @@ const ACT = {
   open(a, b){ if (a==='list') openSheet('list', b); else openSheet(a, b); },
   close(){ closeSheet(); },
   goday(a){ UI.view = a===todayKey() ? null : a; if (UI.sheet) { UI.pushed=false; } location.hash = 'bugun'; if (UI.tab==='bugun') render(); window.scrollTo(0,0); },
-  daystep(a){ const cur = UI.view ? parse(UI.view) : now(); let n = addDays(cur, +a); if (diff(n, START) < 0) n = START; if (diff(n, dateOfIdx(TOTAL)) > 0) n = dateOfIdx(TOTAL); const k=keyOf(n); UI.view = k===todayKey()?null:k; render(); },
+  daystep(a){ const cur = UI.view ? parse(UI.view) : now(); let n = addDays(cur, +a); const lo = startKey() ? parse(startKey()) : START; if (diff(n, lo) < 0) n = lo; if (diff(n, dateOfIdx(TOTAL)) > 0) n = dateOfIdx(TOTAL); const k=keyOf(n); UI.view = k===todayKey()?null:k; render(); },
   goal(a, b){ const dd = dayW(a); dd.g = dd.g || {}; dd.g[b] = !dd.g[b]; if (!dd.g[b]) delete dd.g[b]; touch('days'); render(); const st = stat(a); if (dd.g[b] && st.full) toast('Bugünün boncuğu boyandı'); },
   mazeret(a){ const dd = dayW(a); dd.mz = dd.mz ? 0 : 1; touch('days'); render(); },
   chain(a){ const dd = dayW(a), st = stat(a); dd.c = !st.chain; touch('days'); render(); if (dd.c) toast('Boncuk boyandı'); },
   zmini(a){ const dd = dayW(a); dd.z = (dd.z||0) + 1; if (dd.z>=100) { dd.g=dd.g||{}; if(!dd.g.zikir){ dd.g.zikir=true; toast('Günün zikri tamam'); } } touch('days'); try{navigator.vibrate&&navigator.vibrate(10)}catch(e){} render(); },
-  zgo(a){ if (a) S.settings.zmode = a; else S.settings.zmode = 'gunun'; touch('settings'); UI.pushed=false; location.hash='zikir'; if (UI.tab==='zikir') render(); window.scrollTo(0,0); },
+  zgo(a){ S.settings.zmode = a || 'gunun'; touch('settings'); UI.pushed=false; location.hash='zikir'; if (UI.tab==='zikir') render(); window.scrollTo(0,0); },
   zmode(a){ S.settings.zmode = a; touch('settings'); render(); },
-  ztap(){ const z = zState(); zSet(z.val + 1, true); },
-  zundo(){ const z = zState(); zSet(z.val - 1); },
-  zplus(a){ const z = zState(); zSet(z.val + (+a)); render(); },
-  zaddbtn(){ const i=$('#zadd'), n=parseInt(i&&i.value,10); if (!(n>0)) { toast('Bir adet yaz'); return; } const z=zState(); zSet(z.val+n); render(); },
+  ztap(){ zAdd(1, true); },
+  zundo(){ zAdd(-1); },
+  zplus(a){ zAdd(+a); render(); },
+  zaddbtn(){ const i=$('#zadd'), n=parseInt(i&&i.value,10); if (!(n>0)) { toast('Bir adet yaz'); return; } zAdd(n); render(); toast(`${nf(n)} eklendi`); },
   zreset(){ $('#zconf').classList.add('on'); },
   zresetno(){ $('#zconf').classList.remove('on'); },
   zresetok(){ S.counters.serbest = 0; touch('counters'); render(); },
@@ -1087,7 +1241,13 @@ const ACT = {
   restore(){ const r = $('#restore'); try { const o = JSON.parse(r.value); const d = o.data || o; let n=0; for (const s of SECS) if (d[s] && typeof d[s]==='object') { S[s] = Object.assign(blank()[s], d[s]); S[s]._t = Date.now(); dirty.add(s); n++; } if (!n) throw new Error(); flush(); render(); toast('Yedek geri yüklendi'); } catch(e) { toast('Bu metin geçerli bir yedek değil'); } },
   obstep(a){ if (a==='done') { S.settings.onb = 1; touch('settings'); UI.ob = 1; location.hash='bugun'; render(); window.scrollTo(0,0); toast('Hayırlı yolculuklar'); return; } UI.ob = +a; render(); window.scrollTo(0,0); },
   onbagain(){ S.settings.onb = 0; UI.ob = 1; touch('settings'); UI.pushed=false; location.hash='bugun'; render(); },
-  setg(a){ S.settings.gender = a; touch('settings'); render(); },
+  setg(a){ S.settings.gender = a; if (!S.settings.palSet) S.settings.pal = a==='e' ? 'gece' : 'adacayi'; touch('settings'); render(); },
+  setpal(a){ S.settings.pal = a; S.settings.palSet = 1; touch('settings'); render(); },
+  setstart(a){ S.settings.start = a==='now' ? todayKey() : ''; touch('settings'); render(); },
+  startnow(){ S.settings.start = todayKey(); touch('settings'); UI.view = null; render(); window.scrollTo(0,0); toast('Hazırlık günlerin başladı'); },
+  ztoggle(a){ if (a.startsWith('u_')) { const u = (S.settings.ztes||[]).find(x=>x.id===a); if (u) u.on = u.on===0 ? 1 : 0; } else { const c = S.settings.zcfg = S.settings.zcfg||{}; c[a] = c[a]||{}; const cur = zItem(a); c[a].on = cur && cur.on ? 0 : 1; } touch('settings'); render(); },
+  zcadd(){ const v = id => (($('#'+id)||{}).value||'').trim(); const name = v('nz-name'); if (!name) { toast('Tesbihin adını yaz'); return; } const u = { id:'u_'+uid(), name, ar:v('nz-ar'), ok:name, tr:v('nz-tr'), daily:Math.max(0,parseInt(v('nz-daily'),10)||0), total:Math.max(0,parseInt(v('nz-total'),10)||0), on:1 }; S.settings.ztes = S.settings.ztes||[]; S.settings.ztes.push(u); touch('settings'); render(); toast('Tesbih eklendi'); },
+  zcdel(a){ S.settings.ztes = (S.settings.ztes||[]).filter(x=>x.id!==a); if (S.settings.zmode===a) S.settings.zmode='gunun'; touch('settings'); render(); },
   setkids(a){ S.settings.kids = +a; touch('settings'); render(); },
   settheme(a){ S.settings.theme = a; touch('settings'); render(); },
   backupfile(){ const txt = JSON.stringify({ app:'ucaylar-ajandam', v:1, at:new Date().toISOString(), data:S }); const blob = new Blob([txt], {type:'application/json'}); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `uc-aylar-yedek-${todayKey()}.json`; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); }, 1500); toast('Yedek indirildi'); },
@@ -1102,6 +1262,10 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('input', e => {
   const el = e.target; if (el.tagName === 'TEXTAREA') { el.style.height='auto'; el.style.height=(el.scrollHeight+2)+'px'; }
+  const zn = el.dataset && el.dataset.znum;
+  if (zn) { const [id,f] = zn.split('|'), v = el.value==='' ? 0 : Math.max(0, parseInt(el.value,10)||0);
+    if (id.startsWith('u_')) { const u = (S.settings.ztes||[]).find(x=>x.id===id); if (u) u[f] = v; } else { const c = S.settings.zcfg = S.settings.zcfg||{}; c[id] = c[id]||{}; c[id][f] = v; }
+    touch('settings'); return; }
   const b = el.dataset && el.dataset.bind; if (!b) return;
   setP(b.split('|'), el.value);
 });

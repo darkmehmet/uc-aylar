@@ -1,5 +1,5 @@
 // Üç Aylar Ajandam — çevrimdışı çalışma için service worker
-const CACHE = 'ucaylar-v2';
+const CACHE = 'ucaylar-v3';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/apple-touch-icon.png', './icons/favicon-32.png'];
 
 self.addEventListener('install', e => {

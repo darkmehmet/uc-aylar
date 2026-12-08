@@ -4,6 +4,9 @@ Recep, Şaban ve Ramazan (1448 / 2026–2027) için maneviyat ajandası. Günlü
 
 - Kayıtlar **yalnızca kullananın kendi tarayıcısında** (localStorage) tutulur; sunucuya gitmez, kimse kimsenin kaydını göremez.
 - İlk açılışta **ad, cinsiyet, çocuk durumu, hedefler ve görünüm** sorulur; ajanda kadın ve erkek kullanıcıya göre kendini ayarlar (ör. kadınlarda mazeret günü ve hanımlara özel kandil programı, erkeklerde cuma namazı ve cemaat hedefi).
+- **Günlük tesbihat**: Estağfirullah 100, Lâ ilâhe illallâh 100, salavat 100, Allah 1000, İhlâs 100 (günlük ve toplam hedefler değiştirilebilir; kendi tesbihini ekleyebilirsin).
+- **6 renk teması** (Adaçayı, Gül kurusu, Lavanta, Gece mavisi, Zeytin & toprak, Zümrüt & altın), her biri açık ve koyu.
+- **Hazırlık günleri**: 1 Recep’i beklemeden bugünden başlanabilir.
 - Telefona **uygulama olarak** eklenebilir (PWA) ve internetsiz de açılır.
 - Tarihler Diyanet’in 2026–2027 dinî günler takvimine göredir. İçerik, “Bir Anneyim · Maneviyat Ajandası (Üç Aylar 1448)” PDF’indeki plandan uyarlanmıştır.
 
@@ -25,7 +28,7 @@ Uygulamanın içinde de sağ üstteki telefon simgesinde aynı adımlar var.
 
 ## Güncelleme
 
-`index.html`’de bir değişiklik yaptığında `sw.js` içindeki `CACHE = 'ucaylar-v2'` değerini bir artır (`ucaylar-v3`). Böylece telefonlara yeni sürüm gelir. Kayıtlar silinmez.
+`index.html`’de bir değişiklik yaptığında `sw.js` içindeki `CACHE = 'ucaylar-v3'` değerini bir artır (`ucaylar-v4`). Böylece telefonlara yeni sürüm gelir. Kayıtlar silinmez.
 
 ## Yedek
 
