@@ -1242,7 +1242,7 @@ const ACT = {
   restore(){ const r = $('#restore'); try { const o = JSON.parse(r.value); const d = o.data || o; let n=0; for (const s of SECS) if (d[s] && typeof d[s]==='object') { S[s] = Object.assign(blank()[s], d[s]); S[s]._t = Date.now(); dirty.add(s); n++; } if (!n) throw new Error(); flush(); render(); toast('Yedek geri yüklendi'); } catch(e) { toast('Bu metin geçerli bir yedek değil'); } },
   obstep(a){ if (a==='done') { S.settings.onb = 1; touch('settings'); UI.ob = 1; location.hash='bugun'; render(); window.scrollTo(0,0); toast('Hayırlı yolculuklar'); return; } UI.ob = +a; render(); window.scrollTo(0,0); },
   onbagain(){ S.settings.onb = 0; UI.ob = 1; touch('settings'); UI.pushed=false; location.hash='bugun'; render(); },
-  setg(a){ S.settings.gender = a; if (!S.settings.palSet) S.settings.pal = a==='e' ? 'gece' : 'adacayi'; touch('settings'); render(); },
+  setg(a){ S.settings.gender = a; touch('settings'); render(); },
   setpal(a){ S.settings.pal = a; S.settings.palSet = 1; touch('settings'); render(); },
   setstart(a){ S.settings.start = a==='now' ? todayKey() : ''; touch('settings'); render(); },
   startnow(){ UI.askStart = 1; render(); },
