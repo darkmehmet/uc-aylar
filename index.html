@@ -194,6 +194,7 @@ textarea:focus,input:focus{outline:2px solid var(--sage2);border-color:var(--gre
 .list-item:last-child{border-bottom:0}
 .list-item p{margin:0;flex:1;white-space:pre-wrap}
 .list-item small{display:block;color:var(--muted);font-size:13px}
+.note.warn{background:var(--sand);color:var(--ink);border-inline-start:4px solid var(--gold);line-height:1.5}
 .x{flex:none;width:36px;height:36px;border-radius:50%;color:var(--muted);font-size:20px;line-height:1}
 .x:hover{background:var(--rose);color:var(--rosei)}
 /* trackers */
@@ -730,7 +731,7 @@ function vPre(vd, h){
     <div class="theme"><span class="chip gold">Regaip Kandili ile başlıyor</span></div>`, windowArt(Math.max(25.5, 29.3 - h.until*0.35), h.until<=1));
   out += installCard() + kandilSoon(tk);
   out += `<div class="card cta" style="margin-top:14px"><h3>Beklemeden başlamak ister misin?</h3><p class="small muted" style="margin:6px 0 12px">Hazırlık günleriyle bugünden hedeflerini ve tesbihatını işaretlemeye başla. Zinciri kırma takvimi yine 1 Recep’te başlar.</p>
-    <button class="btn" data-act="startnow">Bugünden başla</button></div>`;
+    ${UI.askStart ? `<div class="note warn" role="alert"><b>Bilmen gereken:</b> Hazırlık günlerinde işaretlediklerin Zinciri kırma takviminde gösterilmez; takvim 1 Recep’te (10 Aralık) başlar. Hedeflerini ve tesbihatını ana sayfada yine işaretleyebilirsin.</div><div class="row" style="margin-top:12px"><button class="btn" data-act="startok">Anladım, başla</button><button class="btn ghost" data-act="startno">Vazgeç</button></div>` : `<button class="btn" data-act="startnow">Bugünden başla</button>`}</div>`;
   out += `<div class="sec-t"><h2>Yolculuğa hazırlık</h2></div><div class="card stack">
     ${prepRow('1','Bu ajanda sana eşlik etsin','Nasıl kullanacağını kısaca oku.','open','intro')}
     ${prepRow('2','Hedeflerini seç','Hepsini yapmak zorunda değilsin; sana uyanları işaretle.','open','goals')}
@@ -1108,7 +1109,7 @@ function modePicker(){ const st = S.settings; return `<div class="picks three">$
 function startPicker(){
   const tk = todayKey(); if (tk >= START_KEY) return '';
   const cur = startKey() ? 'now' : 'recep';
-  return `<div class="field"><span>Ne zaman başlamak istersin?</span><div class="picks">${choice('setstart','now',cur,'Bugünden','Hazırlık günleriyle hemen başla.')}${choice('setstart','recep',cur,'1 Recep’te','10 Aralık, Regaip Kandili ile.')}</div></div>`;
+  return `<div class="field"><span>Ne zaman başlamak istersin?</span><div class="picks">${choice('setstart','now',cur,'Bugünden','Hazırlık günleriyle hemen başla.')}${choice('setstart','recep',cur,'1 Recep’te','10 Aralık, Regaip Kandili ile.')}</div>${cur==='now'?`<p class="note warn" role="note"><b>Bilmen gereken:</b> Hazırlık günlerinde işaretlediklerin Zinciri kırma takviminde gösterilmez; takvim 1 Recep’te (10 Aralık) başlar. Hedeflerini ve tesbihatını ana sayfada yine işaretleyebilirsin.</p>`:''}</div>`;
 }
 function kidsCur(){ const k = S.settings.kids; return k===1?'1':k===0?'0':''; }
 function profileFields(){
@@ -1244,7 +1245,9 @@ const ACT = {
   setg(a){ S.settings.gender = a; if (!S.settings.palSet) S.settings.pal = a==='e' ? 'gece' : 'adacayi'; touch('settings'); render(); },
   setpal(a){ S.settings.pal = a; S.settings.palSet = 1; touch('settings'); render(); },
   setstart(a){ S.settings.start = a==='now' ? todayKey() : ''; touch('settings'); render(); },
-  startnow(){ S.settings.start = todayKey(); touch('settings'); UI.view = null; render(); window.scrollTo(0,0); toast('Hazırlık günlerin başladı'); },
+  startnow(){ UI.askStart = 1; render(); },
+  startno(){ UI.askStart = 0; render(); },
+  startok(){ UI.askStart = 0; S.settings.start = todayKey(); touch('settings'); UI.view = null; render(); window.scrollTo(0,0); toast('Hazırlık günlerin başladı'); },
   ztoggle(a){ if (a.startsWith('u_')) { const u = (S.settings.ztes||[]).find(x=>x.id===a); if (u) u.on = u.on===0 ? 1 : 0; } else { const c = S.settings.zcfg = S.settings.zcfg||{}; c[a] = c[a]||{}; const cur = zItem(a); c[a].on = cur && cur.on ? 0 : 1; } touch('settings'); render(); },
   zcadd(){ const v = id => (($('#'+id)||{}).value||'').trim(); const name = v('nz-name'); if (!name) { toast('Tesbihin adını yaz'); return; } const u = { id:'u_'+uid(), name, ar:v('nz-ar'), ok:name, tr:v('nz-tr'), daily:Math.max(0,parseInt(v('nz-daily'),10)||0), total:Math.max(0,parseInt(v('nz-total'),10)||0), on:1 }; S.settings.ztes = S.settings.ztes||[]; S.settings.ztes.push(u); touch('settings'); render(); toast('Tesbih eklendi'); },
   zcdel(a){ S.settings.ztes = (S.settings.ztes||[]).filter(x=>x.id!==a); if (S.settings.zmode===a) S.settings.zmode='gunun'; touch('settings'); render(); },
